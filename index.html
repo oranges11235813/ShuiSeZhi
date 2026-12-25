@@ -37,6 +37,7 @@
 
       <nav class="site-nav" aria-label="主导航">
         <a href="#collection"><span>色谱</span></a>
+        <a href="#portrait"><span>入画</span></a>
         <a href="#studio"><span>试色</span></a>
         <a href="#notes"><span>手记</span></a>
       </nav>
@@ -55,6 +56,7 @@
   <div class="mobile-menu" id="mobileMenu" hidden>
     <nav aria-label="移动端导航">
       <a href="#collection"><span>色谱</span><small>三帖六帧</small></a>
+      <a href="#portrait"><span>入画</span><small>人物别册 · 水墨宣纸</small></a>
       <a href="#studio"><span>试色</span><small>把水色用进设计</small></a>
       <a href="#notes"><span>手记</span><small>关于这一册</small></a>
     </nav>
@@ -264,6 +266,56 @@
             <p class="lab-stage__hint"><span aria-hidden="true">↔</span> 拖动滑杆，看水色流动</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="portrait" id="portrait" aria-labelledby="portraitTitle">
+      <div class="portrait__mist portrait__mist--a" aria-hidden="true"></div>
+      <div class="portrait__mist portrait__mist--b" aria-hidden="true"></div>
+      <div class="portrait__watermark" aria-hidden="true">入画</div>
+
+      <div class="container portrait__inner">
+        <div class="portrait__copy reveal">
+          <div class="section-head__kicker section-head__kicker--night">
+            <span class="section-index">别</span>
+            <span>人物别册</span>
+            <i aria-hidden="true"></i>
+            <span class="latin">PORTRAIT IN INDIGO</span>
+          </div>
+
+          <p class="portrait__edition">水色志 · 别册 01 <span>／</span> 宣纸上的画中人</p>
+          <h2 id="portraitTitle">一身靛蓝，<br><em>误入水墨山河。</em></h2>
+          <p class="portrait__lead">玻璃与灯影都退去了，只留下你抬手比划的瞬间。工装的蓝在水里慢慢化开，成了靛青，成了远山；脚边的墨色渐渐淡去，像走进一场还未醒来的烟雨。</p>
+
+          <div class="portrait__aside">
+            <span class="portrait__aside-mark" aria-hidden="true">“</span>
+            <p>不必褪去一身工装蓝。<br>颜色有了人，便有了故事。</p>
+            <span class="portrait__aside-sign">— 入画记</span>
+          </div>
+
+          <div class="portrait__actions">
+            <button class="btn btn--paper portrait__btn" type="button" data-open="dianqing">
+              <span>拾起这抹靛青</span>
+              <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5"/></svg>
+            </button>
+            <div class="portrait__colors" aria-label="画中用色">
+              <span><i style="--dot:#3d6b9b"></i><b>靛青</b><small>#3D6B9B</small></span>
+              <span><i style="--dot:#223653"></i><b>夜青</b><small>#223653</small></span>
+              <span><i style="--dot:#b88766"></i><b>赭石</b><small>淡彩</small></span>
+            </div>
+          </div>
+        </div>
+
+        <figure class="portrait__figure reveal">
+          <div class="portrait__halo" aria-hidden="true"></div>
+          <div class="portrait__scroll">
+            <img src="assets/portrait/ink-portrait.webp" width="960" height="1280" alt="水墨宣纸风格的画中人：少年身穿靛青工装，保持照片里的笑容与手势，身后是淡墨远山，衣角渐渐融入烟岚，右下钤有朱红入画印。">
+          </div>
+          <figcaption class="portrait__caption">
+            <span><b>画中人</b> · 靛蓝少年</span>
+            <span class="portrait__caption-en">INDIGO ON XUAN PAPER · NO. 01</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
