@@ -4,17 +4,8 @@
 
 ## 运行
 
-无需安装依赖，直接用浏览器打开 `index.html` 即可。
+直接用浏览器打开 `https://oranges11235813.github.io/ShuiSeZhi/` 即可。
 
-也可以启动本地服务：
-
-```bash
-pnpm start
-# 或
-node server.mjs
-```
-
-然后访问 <http://127.0.0.1:4173>。
 
 ## 内容与交互
 
