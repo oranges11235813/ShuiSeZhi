@@ -1,0 +1,11 @@
+{
+  "name": "shuise-journal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "水色志：一册可翻阅、可试色的东方水色谱",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  }
+}
+
