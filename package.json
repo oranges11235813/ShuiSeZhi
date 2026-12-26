@@ -1,11 +1,12 @@
 {
   "name": "shuise-journal",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "水色志：一册可翻阅、可试色的东方水色谱",
+  "description": "水色志：四季动态主题、可试色的东方水色谱与中国传统色档案馆",
   "scripts": {
     "start": "node server.mjs",
-    "dev": "node server.mjs"
+    "dev": "node server.mjs",
+    "sync:colors": "node scripts/sync-archive-data.mjs"
   }
 }
 

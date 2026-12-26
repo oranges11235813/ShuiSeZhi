@@ -350,9 +350,9 @@
   function showToast(message) {
     if (!toast || !toastText) return;
     toastText.textContent = message;
-    const dialog = $('#paletteDialog');
-    if (dialog && dialog.open) {
-      if (toast.parentElement !== dialog) dialog.appendChild(toast);
+    const openDialog = document.querySelector('dialog[open]');
+    if (openDialog) {
+      if (toast.parentElement !== openDialog) openDialog.appendChild(toast);
     } else if (toast.parentElement !== document.body) {
       document.body.appendChild(toast);
     }
@@ -368,7 +368,10 @@
     textarea.value = text;
     textarea.setAttribute('readonly', '');
     textarea.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0;pointer-events:none;';
-    document.body.appendChild(textarea);
+    /* A modal dialog makes the rest of the document inert; mount the fallback
+       field inside the open dialog so execCommand can still copy from it. */
+    const host = document.querySelector('dialog[open]') || document.body;
+    host.appendChild(textarea);
     textarea.focus();
     textarea.select();
     let copied = false;
@@ -396,6 +399,442 @@
     showToast(copied ? successMessage : '复制未成功，请手动选择色值');
     return copied;
   }
+
+  /* ---------- 四时流转 · Four seasons dynamic theme ---------- */
+
+  const SEASON_STORAGE_KEY = 'shuise-season-v1';
+  const SEASON_IDS = ['spring', 'summer', 'autumn', 'winter'];
+  const SEASONS = {
+    spring: {
+      glyph: '春',
+      alias: '花信',
+      title: '春 · 花信',
+      eyebrow: '东方水色手帖 · 春之卷',
+      scroll: '循香入春',
+      motto: '一纸春色，与花信同开。',
+      themeColor: '#f8efe8'
+    },
+    summer: {
+      glyph: '夏',
+      alias: '荷风',
+      title: '夏 · 荷风',
+      eyebrow: '东方水色手帖 · 夏之卷',
+      scroll: '逐光入夏',
+      motto: '一池荷风，吹开夏日长。',
+      themeColor: '#eff3e8'
+    },
+    autumn: {
+      glyph: '秋',
+      alias: '桂序',
+      title: '秋 · 桂序',
+      eyebrow: '东方水色手帖 · 秋之卷',
+      scroll: '拾叶知秋',
+      motto: '一叶知秋，万色归金。',
+      themeColor: '#f6ecd8'
+    },
+    winter: {
+      glyph: '冬',
+      alias: '素雪',
+      title: '冬 · 素雪',
+      eyebrow: '东方水色手帖 · 冬之卷',
+      scroll: '踏雪寻梅',
+      motto: '一砚素雪，静候春来。',
+      themeColor: '#eef1ee'
+    }
+  };
+
+  function recommendedSeasonFor(date) {
+    const month = date.getMonth() + 1;
+    if (month >= 3 && month <= 5) return 'spring';
+    if (month >= 6 && month <= 8) return 'summer';
+    if (month >= 9 && month <= 11) return 'autumn';
+    return 'winter';
+  }
+
+  function readSeasonMemory() {
+    try {
+      const saved = localStorage.getItem(SEASON_STORAGE_KEY);
+      if (saved === null) return { value: 'auto', first: true };
+      if (saved === 'auto' || SEASON_IDS.includes(saved)) return { value: saved, first: false };
+      return { value: 'auto', first: true };
+    } catch (error) {
+      return { value: 'auto', first: true };
+    }
+  }
+
+  function rememberSeason(value) {
+    try { localStorage.setItem(SEASON_STORAGE_KEY, value); } catch (error) {}
+  }
+
+  const initialSeasonMemory = readSeasonMemory();
+  const seasonState = {
+    preference: initialSeasonMemory.value,
+    recommended: recommendedSeasonFor(new Date()),
+    current: 'winter'
+  };
+  seasonState.current = seasonState.preference === 'auto' ? seasonState.recommended : seasonState.preference;
+
+  /* Canvas atmosphere: drifting petals, fireflies, ginkgo leaves and snow. */
+  const seasonAtmosphere = (function createSeasonAtmosphere() {
+    const canvas = $('#seasonCanvas');
+    const layer = $('#seasonAtmosphere');
+    if (!canvas || !layer) return { setTheme: function () {} };
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return { setTheme: function () {} };
+
+    const TAU = Math.PI * 2;
+    let width = 0;
+    let height = 0;
+    let particles = [];
+    let currentTheme = seasonState.current;
+    let rafId = 0;
+    let running = false;
+    let lastTime = 0;
+    let resizeTimer = 0;
+
+    function rand(min, max) { return min + Math.random() * (max - min); }
+    function rgba(color, alpha) {
+      return 'rgba(' + color[0] + ',' + color[1] + ',' + color[2] + ',' + Math.max(0, Math.min(1, alpha)).toFixed(3) + ')';
+    }
+    function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+
+    function makeParticle(type, initial) {
+      const p = { phase: rand(0, TAU), alpha: rand(0.3, 0.65) };
+      if (type === 'spring') {
+        p.kind = 'petal';
+        p.x = rand(-30, width + 30);
+        p.y = initial ? rand(-20, height + 20) : rand(-90, -20);
+        p.size = rand(3.6, 8.2);
+        p.vx = rand(0.12, 0.5);
+        p.vy = rand(0.24, 0.72);
+        p.sway = rand(0.14, 0.52);
+        p.phaseSpeed = rand(0.008, 0.018);
+        p.rot = rand(0, TAU);
+        p.spin = rand(-0.018, 0.018);
+        p.alpha = rand(0.28, 0.58);
+        p.color = pick([[235, 152, 170], [247, 180, 192], [244, 205, 202], [177, 207, 163], [255, 243, 235]]);
+      } else if (type === 'summer') {
+        p.kind = 'mote';
+        p.x = rand(0, width);
+        p.y = initial ? rand(0, height) : height + rand(10, 90);
+        p.size = rand(1.1, 3.2);
+        p.vx = rand(-0.18, 0.24);
+        p.vy = rand(-0.39, -0.09);
+        p.sway = rand(0.1, 0.32);
+        p.phaseSpeed = rand(0.018, 0.046);
+        p.glow = rand(6, 17);
+        p.alpha = rand(0.32, 0.72);
+        p.color = pick([[241, 198, 102], [246, 210, 128], [132, 211, 178], [224, 236, 167], [255, 232, 164]]);
+      } else if (type === 'autumn') {
+        p.kind = 'leaf';
+        p.x = rand(-30, width + 30);
+        p.y = initial ? rand(-30, height + 20) : rand(-110, -20);
+        p.size = rand(5.2, 11.2);
+        p.vx = rand(-0.64, -0.18);
+        p.vy = rand(0.36, 0.9);
+        p.sway = rand(0.15, 0.48);
+        p.phaseSpeed = rand(0.011, 0.024);
+        p.rot = rand(0, TAU);
+        p.spin = rand(-0.026, 0.016);
+        p.flip = rand(0.25, 0.85);
+        p.alpha = rand(0.34, 0.68);
+        p.color = pick([[215, 162, 69], [204, 132, 60], [184, 99, 59], [229, 188, 104], [168, 87, 50]]);
+      } else {
+        p.kind = Math.random() < 0.11 ? 'crystal' : 'snow';
+        p.x = rand(-20, width + 20);
+        p.y = initial ? rand(-20, height + 20) : rand(-110, -15);
+        p.size = p.kind === 'crystal' ? rand(3.2, 5.8) : rand(0.8, 3.1);
+        p.vx = rand(-0.12, 0.12);
+        p.vy = p.kind === 'crystal' ? rand(0.24, 0.55) : rand(0.2, 0.78);
+        p.sway = rand(0.08, 0.38);
+        p.phaseSpeed = rand(0.008, 0.024);
+        p.rot = rand(0, TAU);
+        p.spin = rand(-0.015, 0.015);
+        p.alpha = rand(0.25, 0.72);
+        p.color = pick([[255, 255, 255], [221, 235, 244], [171, 203, 220], [145, 179, 199]]);
+      }
+      return p;
+    }
+
+    function seed() {
+      const density = Math.max(0.68, Math.min(1.18, width / 1440));
+      const totals = { spring: 38, summer: 38, autumn: 29, winter: 74 };
+      const count = Math.round((totals[currentTheme] || 40) * density);
+      particles = [];
+      for (let i = 0; i < count; i += 1) particles.push(makeParticle(currentTheme, true));
+    }
+
+    function resizeCanvas() {
+      width = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0);
+      height = Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.max(1, Math.round(width * dpr));
+      canvas.height = Math.max(1, Math.round(height * dpr));
+      canvas.style.width = width + 'px';
+      canvas.style.height = height + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawSpring(p) {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.scale(1, 0.62 + 0.28 * Math.abs(Math.sin(p.phase)));
+      ctx.fillStyle = rgba(p.color, p.alpha);
+      ctx.beginPath();
+      ctx.moveTo(0, -p.size);
+      ctx.bezierCurveTo(p.size * 0.9, -p.size * 0.34, p.size * 0.74, p.size * 0.56, 0, p.size);
+      ctx.bezierCurveTo(-p.size * 0.74, p.size * 0.56, -p.size * 0.9, -p.size * 0.34, 0, -p.size);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawSummer(p) {
+      const pulse = 0.48 + 0.52 * (0.5 + 0.5 * Math.sin(p.phase));
+      const radius = p.glow * (0.84 + 0.2 * pulse);
+      const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, radius);
+      gradient.addColorStop(0, rgba(p.color, p.alpha * pulse));
+      gradient.addColorStop(0.22, rgba(p.color, p.alpha * 0.58 * pulse));
+      gradient.addColorStop(1, rgba(p.color, 0));
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, radius, 0, TAU);
+      ctx.fill();
+      ctx.fillStyle = rgba([255, 249, 220], p.alpha * pulse * 0.9);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, Math.max(0.55, p.size * 0.46), 0, TAU);
+      ctx.fill();
+    }
+
+    function drawAutumn(p) {
+      const s = p.size;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.scale(0.52 + 0.48 * Math.abs(Math.sin(p.phase)), 1);
+      ctx.fillStyle = rgba(p.color, p.alpha);
+      ctx.beginPath();
+      ctx.moveTo(0, s * 0.48);
+      ctx.bezierCurveTo(-s * 0.34, s * 0.24, -s * 0.96, -s * 0.25, -s * 0.56, -s * 0.66);
+      ctx.quadraticCurveTo(-s * 0.24, -s * 0.78, -s * 0.035, -s * 0.36);
+      ctx.quadraticCurveTo(s * 0.2, -s * 0.8, s * 0.54, -s * 0.67);
+      ctx.bezierCurveTo(s * 0.98, -s * 0.26, s * 0.34, s * 0.24, 0, s * 0.48);
+      ctx.fill();
+      ctx.strokeStyle = rgba(p.color, p.alpha * 0.72);
+      ctx.lineWidth = Math.max(0.65, s * 0.075);
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(0, s * 0.46);
+      ctx.quadraticCurveTo(s * 0.05, s * 0.78, -s * 0.03, s * 1.03);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawWinter(p) {
+      if (p.kind === 'crystal') {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.strokeStyle = rgba(p.color, p.alpha);
+        ctx.lineWidth = 0.72;
+        ctx.lineCap = 'round';
+        for (let i = 0; i < 3; i += 1) {
+          ctx.rotate(Math.PI / 3);
+          ctx.beginPath();
+          ctx.moveTo(-p.size, 0);
+          ctx.lineTo(p.size, 0);
+          ctx.moveTo(p.size * 0.55, 0);
+          ctx.lineTo(p.size * 0.82, -p.size * 0.27);
+          ctx.moveTo(p.size * 0.55, 0);
+          ctx.lineTo(p.size * 0.82, p.size * 0.27);
+          ctx.moveTo(-p.size * 0.55, 0);
+          ctx.lineTo(-p.size * 0.82, -p.size * 0.27);
+          ctx.moveTo(-p.size * 0.55, 0);
+          ctx.lineTo(-p.size * 0.82, p.size * 0.27);
+          ctx.stroke();
+        }
+        ctx.restore();
+      } else {
+        const radius = p.size * 1.9;
+        const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, radius);
+        gradient.addColorStop(0, rgba(p.color, p.alpha));
+        gradient.addColorStop(0.48, rgba(p.color, p.alpha * 0.78));
+        gradient.addColorStop(1, rgba(p.color, 0));
+        ctx.fillStyle = gradient;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, radius, 0, TAU);
+        ctx.fill();
+      }
+    }
+
+    function updateParticle(p, step) {
+      p.phase += p.phaseSpeed * step;
+      if (currentTheme === 'spring') {
+        p.x += (p.vx + Math.sin(p.phase) * p.sway) * step;
+        p.y += p.vy * step;
+        p.rot += (p.spin + Math.cos(p.phase) * 0.004) * step;
+        if (p.y > height + 24) { p.y = -24; p.x = rand(-30, width * 0.86); }
+        if (p.x > width + 30) p.x = -24;
+      } else if (currentTheme === 'summer') {
+        p.x += (p.vx + Math.sin(p.phase) * p.sway) * step;
+        p.y += p.vy * step;
+        if (p.y < -24) { p.y = height + rand(12, 80); p.x = rand(0, width); }
+        if (p.x < -30) p.x = width + 30;
+        if (p.x > width + 30) p.x = -30;
+      } else if (currentTheme === 'autumn') {
+        p.x += (p.vx + Math.sin(p.phase) * p.sway) * step;
+        p.y += p.vy * step;
+        p.rot += (p.spin + Math.cos(p.phase) * 0.012) * step;
+        if (p.y > height + 30) { p.y = -30; p.x = rand(-10, width + 30); }
+        if (p.x < -35) p.x = width + rand(10, 60);
+      } else {
+        p.x += (p.vx + Math.sin(p.phase) * p.sway) * step;
+        p.y += p.vy * step;
+        p.rot += p.spin * step;
+        if (p.y > height + 24) { p.y = -24; p.x = rand(-20, width + 20); }
+        if (p.x < -25) p.x = width + 20;
+        if (p.x > width + 25) p.x = -20;
+      }
+    }
+
+    function draw() {
+      if (!width || !height) return;
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < particles.length; i += 1) {
+        const p = particles[i];
+        if (currentTheme === 'spring') drawSpring(p);
+        else if (currentTheme === 'summer') drawSummer(p);
+        else if (currentTheme === 'autumn') drawAutumn(p);
+        else drawWinter(p);
+      }
+    }
+
+    function frame(now) {
+      if (!running) return;
+      const delta = lastTime ? Math.min((now - lastTime) / 16.667, 1.9) : 1;
+      lastTime = now;
+      for (let i = 0; i < particles.length; i += 1) updateParticle(particles[i], delta);
+      draw();
+      rafId = window.requestAnimationFrame(frame);
+    }
+
+    function stop() {
+      running = false;
+      window.cancelAnimationFrame(rafId);
+    }
+
+    function start() {
+      if (running || prefersReducedMotion || document.hidden) return;
+      running = true;
+      lastTime = 0;
+      rafId = window.requestAnimationFrame(frame);
+    }
+
+    function setTheme(theme) {
+      stop();
+      currentTheme = SEASON_IDS.includes(theme) ? theme : 'winter';
+      layer.dataset.atmosphere = currentTheme;
+      seed();
+      draw();
+      start();
+    }
+
+    window.addEventListener('resize', function () {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(function () {
+        stop();
+        resizeCanvas();
+        seed();
+        draw();
+        start();
+      }, 140);
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stop();
+      else start();
+    });
+
+    resizeCanvas();
+    seed();
+    if (prefersReducedMotion) draw(); else start();
+    return { setTheme: setTheme };
+  })();
+
+  const seasonButtons = Array.from(document.querySelectorAll('.season-option'));
+  const seasonAutoButton = $('#seasonAuto');
+  const seasonStatus = $('#seasonStatus');
+  const seasonThemeColor = $('#seasonThemeColor');
+  const footerMotto = $('#footerMotto');
+  const heroEyebrowSeason = $('[data-season-copy="eyebrow"]');
+  const heroScrollSeason = $('.hero__scroll span');
+
+  function paintSeason(season) {
+    const info = SEASONS[season] || SEASONS.winter;
+    document.documentElement.dataset.season = season;
+    document.documentElement.dataset.seasonMode = seasonState.preference;
+
+    seasonButtons.forEach(function (button) {
+      const active = button.dataset.season === season;
+      button.setAttribute('aria-pressed', String(active));
+      button.dataset.recommended = String(button.dataset.season === seasonState.recommended);
+    });
+    if (seasonAutoButton) {
+      seasonAutoButton.setAttribute('aria-pressed', String(seasonState.preference === 'auto'));
+      seasonAutoButton.title = '当前时令推荐：' + SEASONS[seasonState.recommended].title;
+    }
+    if (seasonThemeColor) seasonThemeColor.setAttribute('content', info.themeColor);
+    if (footerMotto) footerMotto.textContent = info.motto;
+    if (heroEyebrowSeason) heroEyebrowSeason.textContent = info.eyebrow;
+    if (heroScrollSeason) heroScrollSeason.textContent = info.scroll;
+    if (seasonStatus) {
+      seasonStatus.textContent = seasonState.preference === 'auto'
+        ? '正在跟随令序，当前推荐' + info.title + '，已自动切换。'
+        : '已切换至' + info.title + '，并记住你的选择。';
+    }
+    seasonAtmosphere.setTheme(season);
+  }
+
+  function chooseSeason(preference) {
+    if (preference !== 'auto' && !SEASON_IDS.includes(preference)) return;
+    seasonState.recommended = recommendedSeasonFor(new Date());
+    const nextSeason = preference === 'auto' ? seasonState.recommended : preference;
+
+    if (preference === seasonState.preference) {
+      if (preference === 'auto') showToast('正随令而行 · 此刻是「' + SEASONS[nextSeason].title + '」');
+      else showToast('此刻已在「' + SEASONS[nextSeason].title + '」里');
+      return;
+    }
+
+    const commit = function () {
+      seasonState.preference = preference;
+      seasonState.current = nextSeason;
+      rememberSeason(preference);
+      paintSeason(nextSeason);
+      showToast(preference === 'auto'
+        ? '已交还给时令 · 当前推荐「' + SEASONS[nextSeason].title + '」'
+        : '已为你翻开「' + SEASONS[nextSeason].title + '」，选择已珍藏');
+    };
+
+    if (typeof document.startViewTransition === 'function' && !prefersReducedMotion) {
+      document.startViewTransition(commit);
+    } else {
+      commit();
+    }
+  }
+
+  seasonButtons.forEach(function (button) {
+    button.addEventListener('click', function () { chooseSeason(button.dataset.season); });
+  });
+  if (seasonAutoButton) seasonAutoButton.addEventListener('click', function () { chooseSeason('auto'); });
+
+  paintSeason(seasonState.current);
+  if (initialSeasonMemory.first) {
+    window.setTimeout(function () {
+      showToast('已按当前时令，为你翻开「' + SEASONS[seasonState.current].title + '」');
+    }, 950);
+  }
+
 
   /* ---------- Palette detail dialog ---------- */
 
@@ -701,5 +1140,14 @@
     const openTrigger = event.target.closest('[data-open]');
     if (openTrigger) openPalette(openTrigger.dataset.open);
   });
+
+  /* Shared front-end helpers for sibling modules (e.g. traditional colour archive). */
+  window.ShuiSe = Object.freeze(Object.assign({}, window.ShuiSe || {}, {
+    showToast: showToast,
+    copyText: copyText,
+    contrastText: contrastText,
+    rgbToHex: rgbToHex,
+    getSeason: function () { return seasonState.current; }
+  }));
 })();
 

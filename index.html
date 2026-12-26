@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>水色志｜十二种中国色的水彩相逢</title>
   <meta name="description" content="水色志是一册可翻阅的东方水色谱：从六幅水彩海报里，收藏靛青、海棠、绿沈、踯躅、秋金、墨紫等十二种颜色，可查看色值、复制色卡，并在试色台预览配色。">
-  <meta name="theme-color" content="#f4efe5">
+  <meta name="theme-color" id="seasonThemeColor" content="#f4efe5">
   <meta name="color-scheme" content="light">
   <meta property="og:title" content="水色志｜十二种中国色的水彩相逢">
   <meta property="og:description" content="三帖六帧，十二色名。翻阅水色，也把喜欢的两色带进你的设计。">
@@ -19,11 +19,29 @@
   <link rel="preload" href="assets/posters/04-chenlu-daiye.webp" as="image" type="image/webp">
   <link rel="preload" href="assets/posters/06-yeqing-tuifei.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="styles.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="seasons.css">
+  <link rel="stylesheet" href="color-archive.css">
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      var month = new Date().getMonth() + 1;
+      var auto = month >= 3 && month <= 5 ? 'spring' : month >= 6 && month <= 8 ? 'summer' : month >= 9 && month <= 11 ? 'autumn' : 'winter';
+      var pref = 'auto';
+      try {
+        var saved = localStorage.getItem('shuise-season-v1');
+        if (['spring', 'summer', 'autumn', 'winter', 'auto'].indexOf(saved) !== -1) pref = saved;
+      } catch (error) {}
+      document.documentElement.dataset.season = pref === 'auto' ? auto : pref;
+      document.documentElement.dataset.seasonMode = pref;
+    })();
+  </script>
+  <script src="data/traditional-colors.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="color-archive.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="season-atmosphere" id="seasonAtmosphere" aria-hidden="true"><canvas id="seasonCanvas"></canvas></div>
 
   <header class="site-header" id="siteHeader">
     <div class="container site-header__inner">
@@ -37,6 +55,7 @@
 
       <nav class="site-nav" aria-label="主导航">
         <a href="#collection"><span>色谱</span></a>
+        <a href="#archive"><span>典藏</span></a>
         <a href="#portrait"><span>入画</span></a>
         <a href="#studio"><span>试色</span></a>
         <a href="#notes"><span>手记</span></a>
@@ -56,6 +75,7 @@
   <div class="mobile-menu" id="mobileMenu" hidden>
     <nav aria-label="移动端导航">
       <a href="#collection"><span>色谱</span><small>三帖六帧</small></a>
+      <a href="#archive"><span>典藏</span><small>中国传统色数据库</small></a>
       <a href="#portrait"><span>入画</span><small>人物别册 · 水墨宣纸</small></a>
       <a href="#studio"><span>试色</span><small>把水色用进设计</small></a>
       <a href="#notes"><span>手记</span><small>关于这一册</small></a>
@@ -72,7 +92,7 @@
         <div class="hero__copy">
           <p class="eyebrow hero__eyebrow">
             <span class="eyebrow__line" aria-hidden="true"></span>
-            东方水色手帖 · 第一辑
+            <span data-season-copy="eyebrow">东方水色手帖 · 第一辑</span>
           </p>
 
           <h1 class="hero__title" id="heroTitle">
@@ -178,6 +198,88 @@
         <noscript><p class="noscript">请启用 JavaScript，以翻阅完整色谱并使用复制与试色功能。</p></noscript>
       </div>
     </section>
+
+    <section class="archive section" id="archive" aria-labelledby="archiveTitle">
+      <div class="container">
+        <header class="archive__head reveal">
+          <div class="section-head__kicker">
+            <span class="section-index">藏</span>
+            <span>中国传统色数据库</span>
+            <i aria-hidden="true"></i>
+            <span class="latin">TRADITIONAL COLOUR ARCHIVE</span>
+          </div>
+          <div class="archive__head-row">
+            <h2 id="archiveTitle">九系归一，<br><em>收尽人间色。</em></h2>
+            <div class="archive__intro">
+              <p>从矿物、草木、天光与器物中取色，以数字色笺重新陈列。这里保留每一个色名的来处，也诚实记录它所依据的整理版本。</p>
+              <dl class="archive__stats" aria-label="档案馆概览">
+                <div><dt>55</dt><dd>种颜色</dd></div>
+                <div><dt>09</dt><dd>大色系</dd></div>
+                <div><dt>∞</dt><dd>种搭配</dd></div>
+              </dl>
+            </div>
+          </div>
+        </header>
+
+        <div class="archive__console reveal" role="search" aria-label="检索传统色">
+          <div class="archive__search-row">
+            <label class="archive-search" for="archiveSearch">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="6.4"/><path d="M15.5 15.5L21 21"/></svg>
+              <input id="archiveSearch" type="search" placeholder="搜索色名、拼音、HEX 或标签…" autocomplete="off" spellcheck="false" aria-controls="archiveGrid">
+              <kbd aria-hidden="true">/</kbd>
+              <button class="archive-search__clear" id="archiveClearSearch" type="button" aria-label="清空搜索" hidden>
+                <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg>
+              </button>
+            </label>
+
+            <div class="archive__tools">
+              <button class="archive-tool archive-tool--favorite" id="archiveFavFilter" type="button" aria-pressed="false">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20.2S4.8 16 4.8 10.2A4.2 4.2 0 0112 7.4a4.2 4.2 0 017.2 2.8C19.2 16 12 20.2 12 20.2z"/></svg>
+                <span>我的收藏</span><small id="archiveFavCount">0</small>
+              </button>
+              <button class="archive-tool archive-tool--random" id="archiveRandom" type="button" title="从全部传统色中随机抽取一种">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h3.1c4.9 0 4.8 10 9.8 10H20M16.8 14l3.2 3-3.2 3M4 17h3.1c1.4 0 2.4-.8 3.3-2M16.8 4L20 7l-3.2 3"/></svg>
+                <span>随机探索</span>
+              </button>
+              <label class="archive-sort" for="archiveSort">
+                <span>排序</span>
+                <select id="archiveSort">
+                  <option value="default">默认排序</option>
+                  <option value="name">按中文名称</option>
+                  <option value="hue">按色相</option>
+                  <option value="lightness">按明度</option>
+                </select>
+                <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M6 8l4 4 4-4"/></svg>
+              </label>
+            </div>
+          </div>
+
+          <div class="archive__categories" id="archiveCategories" role="group" aria-label="按色系筛选"></div>
+        </div>
+
+        <div class="archive__ledger reveal">
+          <p class="archive__count" id="archiveCount" aria-live="polite">正在陈列 · 全库色笺</p>
+          <p class="archive__note"><span aria-hidden="true">※</span> 色值为对应参考版本的屏幕近似值，不同文献与工艺中的传统色可能存在差异。</p>
+        </div>
+
+        <div class="archive__grid" id="archiveGrid" aria-live="polite" aria-label="传统色色卡"></div>
+
+        <div class="archive__empty" id="archiveEmpty" hidden>
+          <span class="archive__empty-glyph" aria-hidden="true">寻</span>
+          <h3 id="archiveEmptyTitle">暂时没有找到这抹颜色</h3>
+          <p id="archiveEmptyText">换一个色名、拼音或 HEX，或回到全库慢慢翻阅。</p>
+          <button class="archive__reset" id="archiveReset" type="button">拂去筛选，重看全库</button>
+        </div>
+
+        <noscript><p class="noscript">请启用 JavaScript，以加载传统色数据库并使用搜索、筛选、收藏与详情功能。</p></noscript>
+
+        <footer class="archive__foot reveal">
+          <span class="archive__seal" aria-hidden="true">典藏</span>
+          <p><strong>版本说明</strong>　数字色值参考《中国传统颜色》开源整理版、《中国古代颜色表》及中国色现代数字色库；原典色彩并无唯一屏幕标准，本馆为每个色名保留来源与版本。</p>
+        </footer>
+      </div>
+    </section>
+
 
     <section class="lab" id="studio" aria-labelledby="labTitle">
       <div class="lab__aura lab__aura--a" aria-hidden="true"></div>
@@ -369,7 +471,7 @@
           <span class="brand__seal" aria-hidden="true">色</span>
           <span class="brand__word"><span class="brand__cn">水色志</span><span class="brand__en">SHUISE JOURNAL</span></span>
         </a>
-        <p class="site-footer__motto">以水为媒，与十二色相逢。</p>
+        <p class="site-footer__motto" id="footerMotto">以水为媒，与十二色相逢。</p>
         <a class="back-top" href="#top"><span>回到卷首</span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 16V3M5 8l5-5 5 5"/></svg></a>
       </div>
       <div class="site-footer__bottom">
@@ -409,6 +511,121 @@
       </div>
     </div>
   </dialog>
+
+  <dialog class="archive-dialog" id="archiveDialog" aria-labelledby="archiveColorName">
+    <div class="archive-sheet">
+      <button class="archive-sheet__close" id="archiveDialogClose" type="button" aria-label="关闭颜色详情">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+
+      <div class="archive-detail__plate" id="archiveDetailPlate">
+        <div class="archive-detail__plate-top">
+          <span id="archiveDetailNo">NO. 001</span>
+          <span id="archiveDetailCategory">红色系</span>
+        </div>
+        <span class="archive-detail__glyph" id="archiveDetailGlyph" aria-hidden="true">朱</span>
+        <div class="archive-detail__plate-bottom">
+          <span id="archiveDetailPinyin">zhu sha</span>
+          <small>SHUISE ARCHIVE · 宣纸典藏</small>
+        </div>
+      </div>
+
+      <div class="archive-detail__info" id="archiveDetailInfo">
+        <div class="archive-detail__heading">
+          <div>
+            <p class="archive-detail__eyebrow"><span>色笺</span><i aria-hidden="true"></i><span id="archiveDetailSourceShort">中国传统颜色整理版</span></p>
+            <h2 id="archiveColorName">朱砂</h2>
+            <p class="archive-detail__pinyin" id="archiveDetailPinyinText">zhu sha</p>
+          </div>
+          <button class="archive-detail__fav" id="archiveDetailFav" type="button" aria-pressed="false">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20.2S4.8 16 4.8 10.2A4.2 4.2 0 0112 7.4a4.2 4.2 0 017.2 2.8C19.2 16 12 20.2 12 20.2z"/></svg>
+            <span>收藏</span>
+          </button>
+        </div>
+
+        <p class="archive-detail__description" id="archiveDetailDescription"></p>
+
+        <section class="archive-detail__section" aria-labelledby="archiveOriginTitle">
+          <h3 id="archiveOriginTitle"><span>01</span>文化背景</h3>
+          <p id="archiveDetailOrigin"></p>
+        </section>
+
+        <section class="archive-detail__section" aria-labelledby="archivePoetryTitle">
+          <h3 id="archivePoetryTitle"><span>02</span>诗文与赏析</h3>
+          <p class="archive-detail__poetry" id="archiveDetailPoetry"></p>
+        </section>
+
+        <section class="archive-detail__section" aria-labelledby="archiveValuesTitle">
+          <h3 id="archiveValuesTitle"><span>03</span>色值刻度 <small>轻点即可复制</small></h3>
+          <div class="archive-values">
+            <button class="archive-value archive-value--hex" type="button" data-archive-copy="hex" title="复制 HEX 色值">
+              <small>HEX</small><strong id="archiveDetailHex">#FF461F</strong><span>复制 HEX</span>
+            </button>
+            <button class="archive-value" type="button" data-archive-copy="rgb" title="复制 RGB 色值">
+              <small>RGB</small><strong id="archiveDetailRgb">255, 70, 31</strong><span>复制 RGB</span>
+            </button>
+            <button class="archive-value" type="button" data-archive-copy="hsl" title="复制 HSL 色值">
+              <small>HSL</small><strong id="archiveDetailHsl">18°, 100%, 56%</strong><span>复制 HSL</span>
+            </button>
+          </div>
+          <button class="archive-cssvar" id="archiveCopyCss" type="button" title="复制 CSS 变量">
+            <span class="archive-cssvar__label">CSS 变量</span>
+            <code id="archiveDetailCss">:root { --color-zhu-sha: #FF461F; }</code>
+            <svg aria-hidden="true" viewBox="0 0 20 20"><rect x="7" y="7" width="9" height="9" rx="1.5"/><path d="M13 7V5.5A1.5 1.5 0 0011.5 4h-6A1.5 1.5 0 004 5.5v6A1.5 1.5 0 005.5 13H7"/></svg>
+          </button>
+        </section>
+
+        <section class="archive-detail__section" aria-labelledby="archiveRelatedTitle">
+          <h3 id="archiveRelatedTitle"><span>04</span>推荐搭配色</h3>
+          <div class="archive-related" id="archiveRelated"></div>
+        </section>
+
+        <section class="archive-detail__source" aria-label="资料来源">
+          <div>
+            <span>参考版本</span>
+            <strong id="archiveSourceTitle">中国传统颜色 · 开源整理版</strong>
+            <small id="archiveSourceEdition"></small>
+          </div>
+          <a id="archiveSourceLink" href="#" target="_blank" rel="noopener noreferrer">查看出处 <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15L15 5M7 5h8v8"/></svg></a>
+        </section>
+
+        <p class="archive-detail__footnote"><span aria-hidden="true">※</span> <span id="archiveDetailSourceNote"></span></p>
+      </div>
+    </div>
+  </dialog>
+
+
+  <aside class="season-rail" id="seasonRail" aria-label="四时流转 · 季节主题">
+    <div class="season-rail__head" aria-hidden="true"><span>四时</span><small>流转</small></div>
+    <div class="season-rail__options" role="group" aria-label="选择季节主题">
+      <button class="season-option" type="button" data-season="spring" aria-pressed="false" aria-label="春 · 花信，三至五月" title="春 · 花信｜桃李初醒，花信随风">
+        <span class="season-option__glyph" aria-hidden="true">春</span>
+        <span class="season-option__name" aria-hidden="true">花信</span>
+        <span class="season-option__badge" aria-hidden="true">令</span>
+      </button>
+      <button class="season-option" type="button" data-season="summer" aria-pressed="false" aria-label="夏 · 荷风，六至八月" title="夏 · 荷风｜荷风送凉，草木正盛">
+        <span class="season-option__glyph" aria-hidden="true">夏</span>
+        <span class="season-option__name" aria-hidden="true">荷风</span>
+        <span class="season-option__badge" aria-hidden="true">令</span>
+      </button>
+      <button class="season-option" type="button" data-season="autumn" aria-pressed="false" aria-label="秋 · 桂序，九至十一月" title="秋 · 桂序｜桂子落金，枫色入笺">
+        <span class="season-option__glyph" aria-hidden="true">秋</span>
+        <span class="season-option__name" aria-hidden="true">桂序</span>
+        <span class="season-option__badge" aria-hidden="true">令</span>
+      </button>
+      <button class="season-option" type="button" data-season="winter" aria-pressed="false" aria-label="冬 · 素雪，十二至二月" title="冬 · 素雪｜寒梅初萼，万籁归白">
+        <span class="season-option__glyph" aria-hidden="true">冬</span>
+        <span class="season-option__name" aria-hidden="true">素雪</span>
+        <span class="season-option__badge" aria-hidden="true">令</span>
+      </button>
+    </div>
+    <button class="season-auto" id="seasonAuto" type="button" aria-pressed="true" aria-label="跟随当前月份自动推荐季节主题" title="交给时令：按当前月份自动推荐">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19.2 8.2A8.2 8.2 0 105.1 16M19.2 4.8v3.7h-3.7M4.8 19.2v-3.7h3.7"/></svg>
+      <span>随令</span>
+    </button>
+    <span class="visually-hidden" id="seasonStatus" role="status" aria-live="polite"></span>
+  </aside>
+
 
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
     <span class="toast__dot" aria-hidden="true"></span>

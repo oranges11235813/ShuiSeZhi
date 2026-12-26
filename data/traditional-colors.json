@@ -1,0 +1,2400 @@
+{
+  "meta": {
+    "title": "水色志 · 中国传统色数据库",
+    "subtitle": "中国传统色彩档案馆 · 初辑",
+    "version": "1.0.0",
+    "updated": "2026-12-26",
+    "total": 55,
+    "description": "收录 55 种传统色名与传统色系延伸色，按九大色系归档。色值为所列参考版本的屏幕近似值。",
+    "colorValuesNote": "中国传统色在不同文献、工艺与数字整理版本中可能存在差异。本数据库保留每种颜色的参考来源与版本，不将屏幕数值宣称为唯一标准。",
+    "poetryNote": "诗词与文学引文均标明出处；无法确认与颜色存在直接古诗关联时，使用明确标注的“原创赏析”。",
+    "recommendationNote": "推荐搭配色由馆内色相、明度与冷暖差异算法生成，仅作配色灵感，不改变任何颜色的原始 HEX。",
+    "sources": [
+      {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      {
+        "id": "anc",
+        "title": "中国古代颜色表",
+        "edition": "longtian/ancient-chinese-color（2016）",
+        "url": "https://github.com/longtian/ancient-chinese-color",
+        "note": "以传统色名、释义与网页十六进制值整理的开放色表，部分名称与色值保留古义。"
+      },
+      {
+        "id": "zgs",
+        "title": "中国色 zhongguose.com",
+        "edition": "数字色库·现代整理版（访问于 2026-12）",
+        "url": "https://zhongguose.com/",
+        "note": "现代数字配色参考；墨色等个别颜色采用其公开数字近似值。"
+      },
+      {
+        "id": "twelve",
+        "title": "中国传统十二绘色谱",
+        "edition": "网络专题整理（2014）",
+        "url": "https://mp.weixin.qq.com/s?__biz=MzA5NzA3ODI2NA%3D%3D&idx=3&mid=208136238&sn=c7965f4b5fce43134227ac3860df7daa",
+        "note": "传统绘画设色语境下的数字近似；朱砂等矿物色的屏幕值随版本而变。"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "id": "all",
+      "label": "全部颜色",
+      "en": "ALL"
+    },
+    {
+      "id": "red",
+      "label": "红色系",
+      "en": "RED"
+    },
+    {
+      "id": "orange",
+      "label": "橙色系",
+      "en": "ORANGE"
+    },
+    {
+      "id": "yellow",
+      "label": "黄色系",
+      "en": "YELLOW"
+    },
+    {
+      "id": "green",
+      "label": "绿色系",
+      "en": "GREEN"
+    },
+    {
+      "id": "cyan",
+      "label": "青色系",
+      "en": "CYAN"
+    },
+    {
+      "id": "blue",
+      "label": "蓝色系",
+      "en": "BLUE"
+    },
+    {
+      "id": "purple",
+      "label": "紫色系",
+      "en": "PURPLE"
+    },
+    {
+      "id": "white",
+      "label": "白色系",
+      "en": "WHITE"
+    },
+    {
+      "id": "gray",
+      "label": "灰黑色系",
+      "en": "INK & GREY"
+    }
+  ],
+  "colors": [
+    {
+      "id": "traditional-zhu-sha",
+      "name": "朱砂",
+      "pinyin": "zhu sha",
+      "hex": "#FF461F",
+      "rgb": {
+        "r": 255,
+        "g": 70,
+        "b": 31
+      },
+      "hsl": {
+        "h": 10,
+        "s": 100,
+        "l": 56
+      },
+      "category": "red",
+      "description": "明烈沉着的朱红，像新研的印泥落在宣纸上的第一笔。",
+      "origin": "朱砂又称丹砂、辰砂，主要矿物成分为硫化汞。古人将其研磨入画、钤印，也用于漆器与纹饰，是中国红最有代表性的矿物色之一。",
+      "poetry": "原创赏析：一抹不褪的赤色，把每一次落款都写成郑重。",
+      "recommendedColors": [
+        "traditional-hu-po-huang",
+        "traditional-hu-shui-lan",
+        "traditional-mo-se"
+      ],
+      "tags": [
+        "中国传统色",
+        "红色系",
+        "矿物颜料",
+        "丹砂",
+        "印泥",
+        "中国红",
+        "朱砂"
+      ],
+      "source": {
+        "id": "twelve",
+        "title": "中国传统十二绘色谱",
+        "edition": "网络专题整理（2014）",
+        "url": "https://mp.weixin.qq.com/s?__biz=MzA5NzA3ODI2NA%3D%3D&idx=3&mid=208136238&sn=c7965f4b5fce43134227ac3860df7daa",
+        "note": "传统绘画设色语境下的数字近似；朱砂等矿物色的屏幕值随版本而变。"
+      },
+      "order": 1
+    },
+    {
+      "id": "traditional-fei-hong",
+      "name": "绯红",
+      "pinyin": "fei hong",
+      "hex": "#C83C23",
+      "rgb": {
+        "r": 200,
+        "g": 60,
+        "b": 35
+      },
+      "hsl": {
+        "h": 9,
+        "s": 70,
+        "l": 46
+      },
+      "category": "red",
+      "description": "比正红更沉着的赤色，带着一点橘暖与古帛的厚度。",
+      "origin": "“绯”在古汉语中常指赤色帛。《说文新附》引徐铉曰：“绯，帛赤色也。”后世以绯红形容浓丽而端肃的深红。",
+      "poetry": "原创赏析：似暮色里的一匹赤帛，热烈却并不喧哗。",
+      "recommendedColors": [
+        "traditional-hu-po-huang",
+        "traditional-hu-shui-lan",
+        "traditional-xiang-ya-bai"
+      ],
+      "tags": [
+        "中国传统色",
+        "红色系",
+        "赤色",
+        "帛色",
+        "传统织物",
+        "绯红"
+      ],
+      "source": {
+        "id": "anc",
+        "title": "中国古代颜色表",
+        "edition": "longtian/ancient-chinese-color（2016）",
+        "url": "https://github.com/longtian/ancient-chinese-color",
+        "note": "以传统色名、释义与网页十六进制值整理的开放色表，部分名称与色值保留古义。"
+      },
+      "order": 2
+    },
+    {
+      "id": "traditional-zhu-hong",
+      "name": "朱红",
+      "pinyin": "zhu hong",
+      "hex": "#ED5126",
+      "rgb": {
+        "r": 237,
+        "g": 81,
+        "b": 38
+      },
+      "hsl": {
+        "h": 13,
+        "s": 85,
+        "l": 54
+      },
+      "category": "red",
+      "description": "鲜亮而温暖的橙调红，像晨光穿过朱漆时泛起的辉光。",
+      "origin": "朱红由朱砂之色引申，常用来形容鲜亮的正红、橙红。传统漆器、建筑彩画与书画钤印中，都能见到这一色系的身影。",
+      "poetry": "原创赏析：朱漆未干，日光先落在门楣上。",
+      "recommendedColors": [
+        "traditional-xiang-se",
+        "traditional-hu-shui-lan",
+        "traditional-xue-bai"
+      ],
+      "tags": [
+        "中国传统色",
+        "红色系",
+        "漆器",
+        "建筑彩画",
+        "暖红",
+        "朱红"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 3
+    },
+    {
+      "id": "traditional-yan-zhi-hong",
+      "name": "胭脂红",
+      "pinyin": "yan zhi hong",
+      "hex": "#F03F24",
+      "rgb": {
+        "r": 240,
+        "g": 63,
+        "b": 36
+      },
+      "hsl": {
+        "h": 8,
+        "s": 87,
+        "l": 54
+      },
+      "category": "red",
+      "description": "明艳饱满的红，像胭脂点在唇间，也像春花初绽。",
+      "origin": "胭脂原指以红蓝花等植物制成的红色妆料，后泛指明艳的红色。胭脂红在传统色彩语境里常带有妆饰、花卉与明丽的气息。",
+      "poetry": "原创赏析：一点胭脂，让素净的晨妆有了温度。",
+      "recommendedColors": [
+        "traditional-hu-po-huang",
+        "traditional-hai-tian-lan",
+        "traditional-xiang-ya-bai"
+      ],
+      "tags": [
+        "中国传统色",
+        "红色系",
+        "妆饰",
+        "植物染",
+        "明艳",
+        "胭脂红"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 4
+    },
+    {
+      "id": "traditional-hai-tang-hong",
+      "name": "海棠红",
+      "pinyin": "hai tang hong",
+      "hex": "#F03752",
+      "rgb": {
+        "r": 240,
+        "g": 55,
+        "b": 82
+      },
+      "hsl": {
+        "h": 351,
+        "s": 86,
+        "l": 58
+      },
+      "category": "red",
+      "description": "偏玫调的鲜红，兼具花瓣的娇艳与果实的丰润。",
+      "origin": "海棠红以海棠花、海棠果的红色意象得名。古人常以海棠入诗入画，这一名字将花色、胭脂色与红润的气色连在一起。",
+      "poetry": "文学意象：苏轼《海棠》有“只恐夜深花睡去，故烧高烛照红妆”，海棠由此更添惜花之意。",
+      "recommendedColors": [
+        "traditional-hai-luo-cheng",
+        "traditional-cang-lv",
+        "traditional-mo-se"
+      ],
+      "tags": [
+        "中国传统色",
+        "红色系",
+        "海棠",
+        "花卉",
+        "玫红",
+        "诗意色名",
+        "海棠红"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 5
+    },
+    {
+      "id": "traditional-feng-ye-hong",
+      "name": "枫叶红",
+      "pinyin": "feng ye hong",
+      "hex": "#C21F30",
+      "rgb": {
+        "r": 194,
+        "g": 31,
+        "b": 48
+      },
+      "hsl": {
+        "h": 354,
+        "s": 72,
+        "l": 44
+      },
+      "category": "red",
+      "description": "经霜后的深红，较朱红更沉静，也更接近秋林的颜色。",
+      "origin": "枫叶红取意于秋日枫叶经霜后的色变。它不是古代颜料名，而是以自然物象命名的传统色系延伸，凝结了秋色与霜意的联想。",
+      "poetry": "原创赏析：霜降以后，山把一整个秋天都别在枝头。",
+      "recommendedColors": [
+        "traditional-ju-cheng",
+        "traditional-shi-lv",
+        "traditional-xue-bai"
+      ],
+      "tags": [
+        "中国传统色",
+        "红色系",
+        "秋色",
+        "枫叶",
+        "霜色",
+        "枫叶红"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 6
+    },
+    {
+      "id": "traditional-zao-hong",
+      "name": "枣红",
+      "pinyin": "zao hong",
+      "hex": "#7C1823",
+      "rgb": {
+        "r": 124,
+        "g": 24,
+        "b": 35
+      },
+      "hsl": {
+        "h": 353,
+        "s": 68,
+        "l": 29
+      },
+      "category": "red",
+      "description": "成熟红枣般的深暗红，温厚、内敛，带着岁月酿出的光泽。",
+      "origin": "枣红因成熟枣皮的颜色得名，比大红、朱红更深沉。传统服饰、漆木家具与年节器物中常见这种沉稳而喜庆的红。",
+      "poetry": "原创赏析：像一枚熟透的红枣，把甜意藏进深色里。",
+      "recommendedColors": [
+        "traditional-ju-cheng",
+        "traditional-shi-lv",
+        "traditional-xiang-ya-bai"
+      ],
+      "tags": [
+        "中国传统色",
+        "红色系",
+        "深红",
+        "果色",
+        "年节",
+        "传统服饰",
+        "枣红"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 7
+    },
+    {
+      "id": "traditional-ju-cheng",
+      "name": "橘橙",
+      "pinyin": "ju cheng",
+      "hex": "#F97D1C",
+      "rgb": {
+        "r": 249,
+        "g": 125,
+        "b": 28
+      },
+      "hsl": {
+        "h": 26,
+        "s": 95,
+        "l": 54
+      },
+      "category": "orange",
+      "description": "鲜亮饱满的柑橘色，像剥开橘皮时扑面而来的阳光。",
+      "origin": "橘橙取意于成熟柑橘果皮的明亮橙色。橘在中国文化中寓有吉祥之意，其色也常给人以温暖、丰足和活泼的感受。",
+      "poetry": "原创赏析：把一瓣橘子剥开，掌心便多了一小片晴光。",
+      "recommendedColors": [
+        "traditional-feng-ye-hong",
+        "traditional-hua-qing",
+        "traditional-xue-bai"
+      ],
+      "tags": [
+        "中国传统色",
+        "橙色系",
+        "橘色",
+        "柑橘",
+        "暖色",
+        "吉祥",
+        "橘橙"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 8
+    },
+    {
+      "id": "traditional-xing-huang",
+      "name": "杏黄",
+      "pinyin": "xing huang",
+      "hex": "#F28E16",
+      "rgb": {
+        "r": 242,
+        "g": 142,
+        "b": 22
+      },
+      "hsl": {
+        "h": 33,
+        "s": 89,
+        "l": 52
+      },
+      "category": "orange",
+      "description": "熟杏般温暖的金橙，比纯黄多了一层果肉的柔润。",
+      "origin": "杏黄取自成熟杏子的颜色，介于橙与黄之间。传统色名常以果实定色，既便于辨认，也把季节与滋味留在了颜色里。",
+      "poetry": "原创赏析：麦风初起时，枝头的杏子先替夏天亮了灯。",
+      "recommendedColors": [
+        "traditional-yan-zhi-hong",
+        "traditional-hai-tao-lan",
+        "traditional-xiang-ya-bai"
+      ],
+      "tags": [
+        "中国传统色",
+        "橙色系",
+        "杏子",
+        "果色",
+        "暖黄",
+        "杏黄"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 9
+    },
+    {
+      "id": "traditional-hu-po-huang",
+      "name": "琥珀黄",
+      "pinyin": "hu po huang",
+      "hex": "#FEBA07",
+      "rgb": {
+        "r": 254,
+        "g": 186,
+        "b": 7
+      },
+      "hsl": {
+        "h": 43,
+        "s": 99,
+        "l": 51
+      },
+      "category": "orange",
+      "description": "透明树脂般的金橙黄，像光穿过琥珀后留下的暖意。",
+      "origin": "琥珀是古代松柏树脂埋藏后形成的化石，色从蜜黄到红褐不等。琥珀色因此兼有宝光与时间感，也常被用作器物和织物的色彩形容。",
+      "poetry": "原创赏析：把一段古老的光握在手里，连时间也变成了金色。",
+      "recommendedColors": [
+        "traditional-zhu-sha",
+        "traditional-hai-tao-lan",
+        "traditional-xiang-ya-bai"
+      ],
+      "tags": [
+        "中国传统色",
+        "橙色系",
+        "琥珀",
+        "树脂",
+        "宝光",
+        "时间感",
+        "琥珀黄"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 10
+    },
+    {
+      "id": "traditional-hai-luo-cheng",
+      "name": "海螺橙",
+      "pinyin": "hai luo cheng",
+      "hex": "#F0945D",
+      "rgb": {
+        "r": 240,
+        "g": 148,
+        "b": 93
+      },
+      "hsl": {
+        "h": 22,
+        "s": 83,
+        "l": 65
+      },
+      "category": "orange",
+      "description": "柔和的海贝橙粉，像退潮后留在沙滩上的一抹霞光。",
+      "origin": "海螺橙以贝壳内壁与海螺外壳的暖橙粉调为意象，属于从海物取色的传统色彩扩展，带有海风、珠光和夕照的联想。",
+      "poetry": "原创赏析：潮水退去，沙滩上还留着一枚小小的晚霞。",
+      "recommendedColors": [
+        "traditional-hai-tang-hong",
+        "traditional-bao-shi-lan",
+        "traditional-mo-se"
+      ],
+      "tags": [
+        "中国传统色",
+        "橙色系",
+        "贝壳",
+        "海色",
+        "柔和",
+        "海螺橙"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 11
+    },
+    {
+      "id": "traditional-lu-pi-he",
+      "name": "鹿皮褐",
+      "pinyin": "lu pi he",
+      "hex": "#D99156",
+      "rgb": {
+        "r": 217,
+        "g": 145,
+        "b": 86
+      },
+      "hsl": {
+        "h": 27,
+        "s": 63,
+        "l": 59
+      },
+      "category": "orange",
+      "description": "温润的浅棕橙，像鞣制后的鹿皮，朴实而带一点金意。",
+      "origin": "鹿皮褐取意于鹿皮的颜色，属于以动物皮毛定名的传统褐色系。它在古籍与器物描述中常带有质朴、温厚和山野的气息。",
+      "poetry": "原创赏析：山野把秋阳揉进皮毛，留下柔韧的暖色。",
+      "recommendedColors": [
+        "traditional-feng-ye-hong",
+        "traditional-jing-tai-lan",
+        "traditional-mo-se"
+      ],
+      "tags": [
+        "中国传统色",
+        "橙色系",
+        "鹿皮",
+        "褐色",
+        "山野",
+        "服饰",
+        "鹿皮褐"
+      ],
+      "source": {
+        "id": "anc",
+        "title": "中国古代颜色表",
+        "edition": "longtian/ancient-chinese-color（2016）",
+        "url": "https://github.com/longtian/ancient-chinese-color",
+        "note": "以传统色名、释义与网页十六进制值整理的开放色表，部分名称与色值保留古义。"
+      },
+      "order": 12
+    },
+    {
+      "id": "traditional-xiong-huang",
+      "name": "雄黄",
+      "pinyin": "xiong huang",
+      "hex": "#FF9900",
+      "rgb": {
+        "r": 255,
+        "g": 153,
+        "b": 0
+      },
+      "hsl": {
+        "h": 36,
+        "s": 100,
+        "l": 50
+      },
+      "category": "orange",
+      "description": "明度很高的橙黄，像矿石断面突然被日光点亮。",
+      "origin": "雄黄是一种含砷硫化物矿物，古称“黄金石”，色泽橙黄至红橙。它是传统矿物颜料之一，也常出现在端午民俗叙事中；此处仅作色彩文化介绍。",
+      "poetry": "原创赏析：矿石不言，却把一束灼灼的光锁在橙黄里。",
+      "recommendedColors": [
+        "traditional-yan-zhi-hong",
+        "traditional-hai-tao-lan",
+        "traditional-xue-bai"
+      ],
+      "tags": [
+        "中国传统色",
+        "橙色系",
+        "矿物",
+        "颜料",
+        "橙黄",
+        "端午意象",
+        "雄黄"
+      ],
+      "source": {
+        "id": "anc",
+        "title": "中国古代颜色表",
+        "edition": "longtian/ancient-chinese-color（2016）",
+        "url": "https://github.com/longtian/ancient-chinese-color",
+        "note": "以传统色名、释义与网页十六进制值整理的开放色表，部分名称与色值保留古义。"
+      },
+      "order": 13
+    },
+    {
+      "id": "traditional-teng-huang",
+      "name": "藤黄",
+      "pinyin": "teng huang",
+      "hex": "#FFD111",
+      "rgb": {
+        "r": 255,
+        "g": 209,
+        "b": 17
+      },
+      "hsl": {
+        "h": 48,
+        "s": 100,
+        "l": 53
+      },
+      "category": "yellow",
+      "description": "亮而不薄的正黄，像国画中一抹明快的藤黄点染。",
+      "origin": "藤黄是传统国画颜料之一，色相明黄。古代画工以植物树脂制色，使其成为花鸟、人物设色中常见的黄色；其数字版本鲜亮醒目。",
+      "poetry": "原创赏析：笔尖蘸一点藤黄，纸上便有了清晨的鸟鸣。",
+      "recommendedColors": [
+        "traditional-song-hua-se",
+        "traditional-hai-tao-lan",
+        "traditional-xiang-ya-bai"
+      ],
+      "tags": [
+        "中国传统色",
+        "黄色系",
+        "国画颜料",
+        "明黄",
+        "花鸟画",
+        "藤黄"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 14
+    },
+    {
+      "id": "traditional-zhi-zi-huang",
+      "name": "栀子黄",
+      "pinyin": "zhi zi huang",
+      "hex": "#EBB10D",
+      "rgb": {
+        "r": 235,
+        "g": 177,
+        "b": 13
+      },
+      "hsl": {
+        "h": 44,
+        "s": 90,
+        "l": 49
+      },
+      "category": "yellow",
+      "description": "温暖醇厚的金黄，像栀子果实成熟时沉淀下来的秋光。",
+      "origin": "栀子黄取意于栀子成熟果实的黄色。栀子果实可用于提取黄色染料，在传统染色与食品着色中均有应用，这一色彩也带着草木与秋收气息。",
+      "poetry": "原创赏析：夏天的白花谢了，把金色留在了果实里。",
+      "recommendedColors": [
+        "traditional-zhu-hong",
+        "traditional-hai-tao-lan",
+        "traditional-xiang-ya-bai"
+      ],
+      "tags": [
+        "中国传统色",
+        "黄色系",
+        "植物染",
+        "栀子",
+        "草木",
+        "金黄",
+        "栀子黄"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 15
+    },
+    {
+      "id": "traditional-xiang-se",
+      "name": "缃色",
+      "pinyin": "xiang se",
+      "hex": "#F0C239",
+      "rgb": {
+        "r": 240,
+        "g": 194,
+        "b": 57
+      },
+      "hsl": {
+        "h": 45,
+        "s": 86,
+        "l": 58
+      },
+      "category": "yellow",
+      "description": "柔和的浅黄，像一匹初染的缃绮在晨光里泛着微亮。",
+      "origin": "缃本义为浅黄色的丝帛，缃色即如初染丝帛的淡黄。汉乐府《陌上桑》以“缃绮”写罗敷下裙，使这一色彩成为古代服饰文学中的经典意象。",
+      "poetry": "诗词：汉乐府《陌上桑》：“缃绮为下裙，紫绮为上襦。”",
+      "recommendedColors": [
+        "traditional-zhu-hong",
+        "traditional-hai-tao-lan",
+        "traditional-mo-se"
+      ],
+      "tags": [
+        "中国传统色",
+        "黄色系",
+        "丝帛",
+        "汉乐府",
+        "服饰",
+        "浅黄",
+        "缃色"
+      ],
+      "source": {
+        "id": "anc",
+        "title": "中国古代颜色表",
+        "edition": "longtian/ancient-chinese-color（2016）",
+        "url": "https://github.com/longtian/ancient-chinese-color",
+        "note": "以传统色名、释义与网页十六进制值整理的开放色表，部分名称与色值保留古义。"
+      },
+      "order": 16
+    },
+    {
+      "id": "traditional-qiu-xiang-se",
+      "name": "秋香色",
+      "pinyin": "qiu xiang se",
+      "hex": "#D9B611",
+      "rgb": {
+        "r": 217,
+        "g": 182,
+        "b": 17
+      },
+      "hsl": {
+        "h": 50,
+        "s": 85,
+        "l": 46
+      },
+      "category": "yellow",
+      "description": "介于黄与绿之间的暖金色，像桂子飘香时的暮秋庭院。",
+      "origin": "秋香色是偏橄榄调的暖黄绿，常见于明清织物与器用色彩的描述，《红楼梦》的服饰色彩书写中也留下了它的名字。",
+      "poetry": "原创赏析：秋风一起，桂花把细小的金色香气撒满衣襟。",
+      "recommendedColors": [
+        "traditional-song-hua-se",
+        "traditional-hai-tao-lan",
+        "traditional-xiang-ya-bai"
+      ],
+      "tags": [
+        "中国传统色",
+        "黄色系",
+        "秋色",
+        "桂花",
+        "织物",
+        "红楼梦",
+        "秋香色"
+      ],
+      "source": {
+        "id": "anc",
+        "title": "中国古代颜色表",
+        "edition": "longtian/ancient-chinese-color（2016）",
+        "url": "https://github.com/longtian/ancient-chinese-color",
+        "note": "以传统色名、释义与网页十六进制值整理的开放色表，部分名称与色值保留古义。"
+      },
+      "order": 17
+    },
+    {
+      "id": "traditional-e-huang",
+      "name": "鹅黄",
+      "pinyin": "e huang",
+      "hex": "#FFF143",
+      "rgb": {
+        "r": 255,
+        "g": 241,
+        "b": 67
+      },
+      "hsl": {
+        "h": 56,
+        "s": 100,
+        "l": 63
+      },
+      "category": "yellow",
+      "description": "极浅极嫩的明黄，像新孵雏鹅的绒毛，也像初春柳芽。",
+      "origin": "鹅黄取初生鹅雏绒毛之色，轻软鲜嫩。古代诗词常以鹅黄形容春柳、嫩酒或轻薄春衫，是富有生命初意的颜色。",
+      "poetry": "原创赏析：柳芽刚冒出一点尖，春天就被染成了鹅黄。",
+      "recommendedColors": [
+        "traditional-ju-cheng",
+        "traditional-teng-luo-zi",
+        "traditional-mo-se"
+      ],
+      "tags": [
+        "中国传统色",
+        "黄色系",
+        "嫩黄",
+        "春柳",
+        "雏鹅",
+        "轻盈",
+        "鹅黄"
+      ],
+      "source": {
+        "id": "anc",
+        "title": "中国古代颜色表",
+        "edition": "longtian/ancient-chinese-color（2016）",
+        "url": "https://github.com/longtian/ancient-chinese-color",
+        "note": "以传统色名、释义与网页十六进制值整理的开放色表，部分名称与色值保留古义。"
+      },
+      "order": 18
+    },
+    {
+      "id": "traditional-fo-shou-huang",
+      "name": "佛手黄",
+      "pinyin": "fo shou huang",
+      "hex": "#FED71A",
+      "rgb": {
+        "r": 254,
+        "g": 215,
+        "b": 26
+      },
+      "hsl": {
+        "h": 50,
+        "s": 99,
+        "l": 55
+      },
+      "category": "yellow",
+      "description": "清亮而带果香联想的明黄，像佛手柑成熟时舒展的果瓣。",
+      "origin": "佛手黄取佛手柑成熟果实的颜色。佛手为香橼的变种，果形如指，果皮金黄芳香，在传统清供与吉祥图案中寓意福寿。",
+      "poetry": "原创赏析：案头一枚佛手，把清香和金色一并供给了冬天。",
+      "recommendedColors": [
+        "traditional-song-hua-se",
+        "traditional-hai-tao-lan",
+        "traditional-xiang-ya-bai"
+      ],
+      "tags": [
+        "中国传统色",
+        "黄色系",
+        "佛手柑",
+        "清供",
+        "果色",
+        "吉祥",
+        "佛手黄"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 19
+    },
+    {
+      "id": "traditional-liu-lv",
+      "name": "柳绿",
+      "pinyin": "liu lv",
+      "hex": "#AFDD22",
+      "rgb": {
+        "r": 175,
+        "g": 221,
+        "b": 34
+      },
+      "hsl": {
+        "h": 75,
+        "s": 73,
+        "l": 50
+      },
+      "category": "green",
+      "description": "明亮鲜嫩的黄绿色，像春水边刚刚抽芽的柳条。",
+      "origin": "柳绿取新柳初芽的颜色，是黄绿相调、充满生机的春色。古人在诗词中常把“柳绿”与“桃红”并置，形成最典型的春日配色。",
+      "poetry": "诗词：王维《田园乐七首·其六》：“桃红复含宿雨，柳绿更带朝烟。”",
+      "recommendedColors": [
+        "traditional-hu-po-huang",
+        "traditional-teng-luo-zi",
+        "traditional-xiang-ya-bai"
+      ],
+      "tags": [
+        "中国传统色",
+        "绿色系",
+        "春色",
+        "柳芽",
+        "桃红柳绿",
+        "黄绿",
+        "柳绿"
+      ],
+      "source": {
+        "id": "anc",
+        "title": "中国古代颜色表",
+        "edition": "longtian/ancient-chinese-color（2016）",
+        "url": "https://github.com/longtian/ancient-chinese-color",
+        "note": "以传统色名、释义与网页十六进制值整理的开放色表，部分名称与色值保留古义。"
+      },
+      "order": 20
+    },
+    {
+      "id": "traditional-dou-lv",
+      "name": "豆绿",
+      "pinyin": "dou lv",
+      "hex": "#9ED048",
+      "rgb": {
+        "r": 158,
+        "g": 208,
+        "b": 72
+      },
+      "hsl": {
+        "h": 82,
+        "s": 59,
+        "l": 55
+      },
+      "category": "green",
+      "description": "青翠鲜活的豆青色，像刚剥开的青豆，也像初夏的嫩叶。",
+      "origin": "豆绿取青豆、嫩豆荚的颜色，是带黄调的清新绿色。它既有草木初生的鲜润，又比新叶色更柔和，常用于形容衣料与瓷器釉色。",
+      "poetry": "原创赏析：青豆在掌心滚过，夏天便多了一点清脆的绿。",
+      "recommendedColors": [
+        "traditional-fo-shou-huang",
+        "traditional-teng-luo-zi",
+        "traditional-xue-bai"
+      ],
+      "tags": [
+        "中国传统色",
+        "绿色系",
+        "豆青",
+        "嫩绿",
+        "瓷器",
+        "初夏",
+        "豆绿"
+      ],
+      "source": {
+        "id": "anc",
+        "title": "中国古代颜色表",
+        "edition": "longtian/ancient-chinese-color（2016）",
+        "url": "https://github.com/longtian/ancient-chinese-color",
+        "note": "以传统色名、释义与网页十六进制值整理的开放色表，部分名称与色值保留古义。"
+      },
+      "order": 21
+    },
+    {
+      "id": "traditional-song-hua-se",
+      "name": "松花色",
+      "pinyin": "song hua se",
+      "hex": "#BCE672",
+      "rgb": {
+        "r": 188,
+        "g": 230,
+        "b": 114
+      },
+      "hsl": {
+        "h": 82,
+        "s": 70,
+        "l": 67
+      },
+      "category": "green",
+      "description": "浅淡的黄绿色，取松树花粉的颜色，带着山林的清逸。",
+      "origin": "松花色即松树花粉的浅黄绿色。《红楼梦》中曾以松花配桃红，认为二色相映娇艳，因而它也是古典服饰与器物中颇具情趣的配色名。",
+      "poetry": "原创赏析：风过松枝，细小的花粉把整座山染成浅绿。",
+      "recommendedColors": [
+        "traditional-fo-shou-huang",
+        "traditional-teng-luo-zi",
+        "traditional-mo-se"
+      ],
+      "tags": [
+        "中国传统色",
+        "绿色系",
+        "松花",
+        "红楼梦",
+        "山林",
+        "浅绿",
+        "松花色"
+      ],
+      "source": {
+        "id": "anc",
+        "title": "中国古代颜色表",
+        "edition": "longtian/ancient-chinese-color（2016）",
+        "url": "https://github.com/longtian/ancient-chinese-color",
+        "note": "以传统色名、释义与网页十六进制值整理的开放色表，部分名称与色值保留古义。"
+      },
+      "order": 22
+    },
+    {
+      "id": "traditional-zhu-qing",
+      "name": "竹青",
+      "pinyin": "zhu qing",
+      "hex": "#789262",
+      "rgb": {
+        "r": 120,
+        "g": 146,
+        "b": 98
+      },
+      "hsl": {
+        "h": 93,
+        "s": 20,
+        "l": 48
+      },
+      "category": "green",
+      "description": "略带灰调的竹叶绿，清雅沉静，像雨后竹林里的薄雾。",
+      "origin": "竹青取竹叶与竹竿的青绿色。竹在中国文化中象征虚心、坚韧与清节，竹青色也因而带有文人审美中的清淡与自持。",
+      "poetry": "原创赏析：雨洗过竹林，绿便不再喧闹，只静静立在风里。",
+      "recommendedColors": [
+        "traditional-e-huang",
+        "traditional-teng-luo-zi",
+        "traditional-xue-bai"
+      ],
+      "tags": [
+        "中国传统色",
+        "绿色系",
+        "竹叶",
+        "文人",
+        "清雅",
+        "灰绿",
+        "竹青"
+      ],
+      "source": {
+        "id": "anc",
+        "title": "中国古代颜色表",
+        "edition": "longtian/ancient-chinese-color（2016）",
+        "url": "https://github.com/longtian/ancient-chinese-color",
+        "note": "以传统色名、释义与网页十六进制值整理的开放色表，部分名称与色值保留古义。"
+      },
+      "order": 23
+    },
+    {
+      "id": "traditional-cang-lv",
+      "name": "苍绿",
+      "pinyin": "cang lv",
+      "hex": "#223E36",
+      "rgb": {
+        "r": 34,
+        "g": 62,
+        "b": 54
+      },
+      "hsl": {
+        "h": 163,
+        "s": 29,
+        "l": 19
+      },
+      "category": "green",
+      "description": "深邃偏冷的墨绿，像远山古松，也像经年染就的深色织物。",
+      "origin": "苍有深青、深秀之意，苍绿指浓重而带冷调的山林绿。它比嫩绿更沉稳，常用于描绘古木、远山、深潭与旧年苔痕。",
+      "poetry": "原创赏析：山色入暮，层层松影把最后一束光收进苍绿。",
+      "recommendedColors": [
+        "traditional-bi-qing",
+        "traditional-ding-xiang-dan-zi",
+        "traditional-xiang-ya-bai"
+      ],
+      "tags": [
+        "中国传统色",
+        "绿色系",
+        "深绿",
+        "山林",
+        "古松",
+        "沉稳",
+        "苍绿"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 24
+    },
+    {
+      "id": "traditional-ai-lv",
+      "name": "艾绿",
+      "pinyin": "ai lv",
+      "hex": "#CAD3C3",
+      "rgb": {
+        "r": 202,
+        "g": 211,
+        "b": 195
+      },
+      "hsl": {
+        "h": 94,
+        "s": 15,
+        "l": 80
+      },
+      "category": "green",
+      "description": "淡雅带灰的草绿，像端午门楣上的艾草，也像被雨洗旧的青瓷。",
+      "origin": "艾绿取艾草叶背泛白的灰绿色。艾草与端午民俗关系密切，其色不鲜不艳，带着草木晾干后的沉静气味，是很有东方生活气息的颜色。",
+      "poetry": "原创赏析：一束艾草挂在门前，初夏便有了清苦的香。",
+      "recommendedColors": [
+        "traditional-e-huang",
+        "traditional-jie-geng-zi",
+        "traditional-mo-se"
+      ],
+      "tags": [
+        "中国传统色",
+        "绿色系",
+        "艾草",
+        "端午",
+        "灰绿",
+        "民俗",
+        "艾绿"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 25
+    },
+    {
+      "id": "traditional-ji-qing",
+      "name": "霁青",
+      "pinyin": "ji qing",
+      "hex": "#63BBD0",
+      "rgb": {
+        "r": 99,
+        "g": 187,
+        "b": 208
+      },
+      "hsl": {
+        "h": 192,
+        "s": 54,
+        "l": 60
+      },
+      "category": "cyan",
+      "description": "雨雪初歇、云开见天时的清亮青蓝色，澄澈而舒展。",
+      "origin": "“霁”意为雨雪停止、天光放晴。霁青取雨后天青的意象，兼具天空的通透与水面初平的宁静，是极具东方诗意的青色。",
+      "poetry": "原创赏析：雷雨刚走，天光像被水洗过一样青亮。",
+      "recommendedColors": [
+        "traditional-cang-lv",
+        "traditional-zhu-hong",
+        "traditional-mo-se"
+      ],
+      "tags": [
+        "中国传统色",
+        "青色系",
+        "雨后天青",
+        "天空",
+        "清透",
+        "青色",
+        "霁青"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 26
+    },
+    {
+      "id": "traditional-bi-qing",
+      "name": "碧青",
+      "pinyin": "bi qing",
+      "hex": "#5CB3CC",
+      "rgb": {
+        "r": 92,
+        "g": 179,
+        "b": 204
+      },
+      "hsl": {
+        "h": 193,
+        "s": 52,
+        "l": 58
+      },
+      "category": "cyan",
+      "description": "如碧玉、碧水般的明净青蓝，介于青与蓝之间。",
+      "origin": "“碧”本指青绿色的美玉，后引申为清澈的青绿色。碧青兼具玉的温润与水光的流动感，常用来形容晴空、深潭与春水。",
+      "poetry": "原创赏析：一泓春水映着天光，像一块会流动的碧玉。",
+      "recommendedColors": [
+        "traditional-cang-lv",
+        "traditional-zhu-hong",
+        "traditional-mo-se"
+      ],
+      "tags": [
+        "中国传统色",
+        "青色系",
+        "碧玉",
+        "春水",
+        "青蓝",
+        "玉石",
+        "碧青"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 27
+    },
+    {
+      "id": "traditional-shi-lv",
+      "name": "石绿",
+      "pinyin": "shi lv",
+      "hex": "#57C3C2",
+      "rgb": {
+        "r": 87,
+        "g": 195,
+        "b": 194
+      },
+      "hsl": {
+        "h": 179,
+        "s": 47,
+        "l": 55
+      },
+      "category": "cyan",
+      "description": "清亮偏蓝的青绿色，如孔雀石研磨出的矿物颜料在纸上泛光。",
+      "origin": "石绿是传统矿物颜料，取自孔雀石研细制色，在青绿山水画中占有重要位置。此数字版本更偏明亮蓝绿，与矿物质感相互映照。",
+      "poetry": "原创赏析：青绿山水铺开千里，石色仍在绢素上闪着微光。",
+      "recommendedColors": [
+        "traditional-hai-tao-lan",
+        "traditional-pu-tao-zi",
+        "traditional-xue-bai"
+      ],
+      "tags": [
+        "中国传统色",
+        "青色系",
+        "矿物颜料",
+        "青绿山水",
+        "孔雀石",
+        "国画",
+        "石绿"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 28
+    },
+    {
+      "id": "traditional-hu-shui-lan",
+      "name": "湖水蓝",
+      "pinyin": "hu shui lan",
+      "hex": "#B0D5DF",
+      "rgb": {
+        "r": 176,
+        "g": 213,
+        "b": 223
+      },
+      "hsl": {
+        "h": 193,
+        "s": 42,
+        "l": 78
+      },
+      "category": "cyan",
+      "description": "轻柔透亮的浅青蓝，像风平浪静的湖面映着淡云。",
+      "origin": "湖水蓝取湖水在晴日下的浅蓝绿色。它明度高、彩度低，兼具水的清凉与天空的辽远，是青色系中格外轻柔的一笔。",
+      "poetry": "原创赏析：风停下来的时候，湖把整片云都收进了浅蓝里。",
+      "recommendedColors": [
+        "traditional-cang-lv",
+        "traditional-zhu-hong",
+        "traditional-mo-se"
+      ],
+      "tags": [
+        "中国传统色",
+        "青色系",
+        "湖水",
+        "浅青",
+        "清凉",
+        "明净",
+        "湖水蓝"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 29
+    },
+    {
+      "id": "traditional-hai-tian-lan",
+      "name": "海天蓝",
+      "pinyin": "hai tian lan",
+      "hex": "#C6E6E8",
+      "rgb": {
+        "r": 198,
+        "g": 230,
+        "b": 232
+      },
+      "hsl": {
+        "h": 184,
+        "s": 43,
+        "l": 84
+      },
+      "category": "cyan",
+      "description": "海与天在地平线相接处融成的极浅青蓝，朦胧而通透。",
+      "origin": "海天蓝取碧海晴空交相辉映的浅青色，边界柔和、水汽充盈。它像海面升起的薄雾，也像晴空靠近海平线时逐渐变淡的光。",
+      "poetry": "原创赏析：海与天在远处握手，颜色便淡成一口清浅的呼吸。",
+      "recommendedColors": [
+        "traditional-hai-tao-lan",
+        "traditional-yan-zhi-hong",
+        "traditional-mo-se"
+      ],
+      "tags": [
+        "中国传统色",
+        "青色系",
+        "海色",
+        "天空",
+        "浅青",
+        "朦胧",
+        "海天蓝"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 30
+    },
+    {
+      "id": "traditional-qing-bai",
+      "name": "青白",
+      "pinyin": "qing bai",
+      "hex": "#C0EBD7",
+      "rgb": {
+        "r": 192,
+        "g": 235,
+        "b": 215
+      },
+      "hsl": {
+        "h": 152,
+        "s": 52,
+        "l": 84
+      },
+      "category": "cyan",
+      "description": "白中泛青的柔绿色，像宋代青白瓷釉里那层温润的玉色。",
+      "origin": "青白指白而微泛青色，既可形容天色，也常见于青白瓷的釉色描述。它不追求浓艳，而以清润、澄明和玉质感见长。",
+      "poetry": "原创赏析：釉色薄如春水，白里藏着一线将化未化的青。",
+      "recommendedColors": [
+        "traditional-hai-tian-lan",
+        "traditional-ding-xiang-dan-zi",
+        "traditional-mo-se"
+      ],
+      "tags": [
+        "中国传统色",
+        "青色系",
+        "青白瓷",
+        "釉色",
+        "浅绿",
+        "温润",
+        "青白"
+      ],
+      "source": {
+        "id": "anc",
+        "title": "中国古代颜色表",
+        "edition": "longtian/ancient-chinese-color（2016）",
+        "url": "https://github.com/longtian/ancient-chinese-color",
+        "note": "以传统色名、释义与网页十六进制值整理的开放色表，部分名称与色值保留古义。"
+      },
+      "order": 31
+    },
+    {
+      "id": "traditional-qun-qing",
+      "name": "群青",
+      "pinyin": "qun qing",
+      "hex": "#1772B4",
+      "rgb": {
+        "r": 23,
+        "g": 114,
+        "b": 180
+      },
+      "hsl": {
+        "h": 205,
+        "s": 77,
+        "l": 40
+      },
+      "category": "blue",
+      "description": "纯正而深远的蓝，像晴朗高空，也像研磨后的青金石。",
+      "origin": "群青本指由青金石等矿物制得的蓝色颜料，色彩纯正、覆盖力强，在东西方绘画中都很珍贵。数字版本取其明净饱和的蓝调。",
+      "poetry": "原创赏析：把一小块天空研成粉，再用水把它还给天空。",
+      "recommendedColors": [
+        "traditional-shi-lv",
+        "traditional-ju-cheng",
+        "traditional-xiang-ya-bai"
+      ],
+      "tags": [
+        "中国传统色",
+        "蓝色系",
+        "青金石",
+        "矿物颜料",
+        "深蓝",
+        "纯正",
+        "群青"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 32
+    },
+    {
+      "id": "traditional-jing-tai-lan",
+      "name": "景泰蓝",
+      "pinyin": "jing tai lan",
+      "hex": "#2775B6",
+      "rgb": {
+        "r": 39,
+        "g": 117,
+        "b": 182
+      },
+      "hsl": {
+        "h": 207,
+        "s": 65,
+        "l": 43
+      },
+      "category": "blue",
+      "description": "端丽明亮的蓝，因铜胎掐丝珐琅的釉色而得名。",
+      "origin": "景泰蓝是铜胎掐丝珐琅工艺的俗称，明景泰年间制作兴盛，釉色以蓝最为醒目。后来“景泰蓝”既指工艺，也指这种饱和明快的蓝。",
+      "poetry": "原创赏析：铜丝勾出纹样，蓝釉填入其中，器皿便有了天空。",
+      "recommendedColors": [
+        "traditional-shi-lv",
+        "traditional-lu-pi-he",
+        "traditional-xue-bai"
+      ],
+      "tags": [
+        "中国传统色",
+        "蓝色系",
+        "珐琅",
+        "铜胎掐丝",
+        "器物",
+        "蓝釉",
+        "景泰蓝"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 33
+    },
+    {
+      "id": "traditional-hua-qing",
+      "name": "花青",
+      "pinyin": "hua qing",
+      "hex": "#2376B7",
+      "rgb": {
+        "r": 35,
+        "g": 118,
+        "b": 183
+      },
+      "hsl": {
+        "h": 206,
+        "s": 68,
+        "l": 43
+      },
+      "category": "blue",
+      "description": "清透而有植物气息的蓝，是中国画里层层渲染的水色。",
+      "origin": "花青是传统国画与植物染中常用的蓝色颜料，多由蓼蓝等含靛植物制得。它可浓可淡，淡染如晴空，浓染则近深蓝，极富水性。",
+      "poetry": "原创赏析：一笔花青落进水里，整个江南都起了薄雾。",
+      "recommendedColors": [
+        "traditional-shi-lv",
+        "traditional-ju-cheng",
+        "traditional-xiang-ya-bai"
+      ],
+      "tags": [
+        "中国传统色",
+        "蓝色系",
+        "国画颜料",
+        "植物染",
+        "靛蓝",
+        "清透",
+        "花青"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 34
+    },
+    {
+      "id": "traditional-bao-shi-lan",
+      "name": "宝石蓝",
+      "pinyin": "bao shi lan",
+      "hex": "#2486B9",
+      "rgb": {
+        "r": 36,
+        "g": 134,
+        "b": 185
+      },
+      "hsl": {
+        "h": 201,
+        "s": 67,
+        "l": 43
+      },
+      "category": "blue",
+      "description": "浓郁澄澈的蓝，像蓝宝石在光线下折射出的深邃光泽。",
+      "origin": "宝石蓝以蓝宝石的色泽为意象，属于以珍贵矿物比拟颜色的传统命名方式。它饱和明快，既有宝石的华贵，也保留了蓝色的清凉。",
+      "poetry": "原创赏析：光线穿过蓝色的宝石，海便有了可以佩戴的形状。",
+      "recommendedColors": [
+        "traditional-cang-lv",
+        "traditional-hai-luo-cheng",
+        "traditional-xiang-ya-bai"
+      ],
+      "tags": [
+        "中国传统色",
+        "蓝色系",
+        "宝石",
+        "蓝调",
+        "明净",
+        "华贵",
+        "宝石蓝"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 35
+    },
+    {
+      "id": "traditional-hai-tao-lan",
+      "name": "海涛蓝",
+      "pinyin": "hai tao lan",
+      "hex": "#15559A",
+      "rgb": {
+        "r": 21,
+        "g": 85,
+        "b": 154
+      },
+      "hsl": {
+        "h": 211,
+        "s": 76,
+        "l": 34
+      },
+      "category": "blue",
+      "description": "深而有力的蓝，像远海翻涌的浪涛在风里聚起的颜色。",
+      "origin": "海涛蓝取深海波涛的蓝色意象，较晴空蓝更深沉，带有海水的厚度。传统色彩常以海色命名蓝色，借潮汐与波涛表现辽阔与力量。",
+      "poetry": "原创赏析：风把海面卷成层层深蓝，浪声在远处久久不回。",
+      "recommendedColors": [
+        "traditional-shi-lv",
+        "traditional-xing-huang",
+        "traditional-xue-bai"
+      ],
+      "tags": [
+        "中国传统色",
+        "蓝色系",
+        "深海",
+        "海浪",
+        "深蓝",
+        "辽阔",
+        "海涛蓝"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 36
+    },
+    {
+      "id": "traditional-qing-shan-lan",
+      "name": "晴山蓝",
+      "pinyin": "qing shan lan",
+      "hex": "#8FB2C9",
+      "rgb": {
+        "r": 143,
+        "g": 178,
+        "b": 201
+      },
+      "hsl": {
+        "h": 204,
+        "s": 35,
+        "l": 67
+      },
+      "category": "blue",
+      "description": "带灰调的柔和蓝，像晴日远山被空气轻轻洗淡后的颜色。",
+      "origin": "晴山蓝描绘晴空下远山的蓝灰色。山景因距离而失去浓绿，只留下一层清冷的蓝，是中国山水审美中极具空间感的颜色。",
+      "poetry": "原创赏析：山在远处站了很久，蓝得安静，也蓝得辽阔。",
+      "recommendedColors": [
+        "traditional-shi-lv",
+        "traditional-ju-cheng",
+        "traditional-mo-se"
+      ],
+      "tags": [
+        "中国传统色",
+        "蓝色系",
+        "远山",
+        "蓝灰",
+        "山水",
+        "淡雅",
+        "晴山蓝"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 37
+    },
+    {
+      "id": "traditional-ding-xiang-dan-zi",
+      "name": "丁香淡紫",
+      "pinyin": "ding xiang dan zi",
+      "hex": "#E9D7DF",
+      "rgb": {
+        "r": 233,
+        "g": 215,
+        "b": 223
+      },
+      "hsl": {
+        "h": 333,
+        "s": 29,
+        "l": 88
+      },
+      "category": "purple",
+      "description": "浅淡柔和的粉紫，像暮春细雨里一簇欲开未开的丁香。",
+      "origin": "丁香花多为淡紫或白紫色，花形纤小、香气清幽。自戴望舒《雨巷》以后，“丁香一样的姑娘”更使这一淡紫色带上朦胧、忧愁而优美的文学气质。",
+      "poetry": "诗词：戴望舒《雨巷》：“一个丁香一样的／结着愁怨的姑娘。”",
+      "recommendedColors": [
+        "traditional-yan-zhi-hong",
+        "traditional-qing-bai",
+        "traditional-mo-se"
+      ],
+      "tags": [
+        "中国传统色",
+        "紫色系",
+        "丁香",
+        "浅紫",
+        "现代诗",
+        "雨巷",
+        "丁香淡紫"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 38
+    },
+    {
+      "id": "traditional-teng-luo-zi",
+      "name": "藤萝紫",
+      "pinyin": "teng luo zi",
+      "hex": "#8076A3",
+      "rgb": {
+        "r": 128,
+        "g": 118,
+        "b": 163
+      },
+      "hsl": {
+        "h": 253,
+        "s": 20,
+        "l": 55
+      },
+      "category": "purple",
+      "description": "带蓝灰调的柔紫，像暮春时节垂落成瀑的紫藤花。",
+      "origin": "藤萝即紫藤，为豆科藤本植物，暮春开花，花色淡紫至蓝紫。紫色的花序垂挂枝间，既有园林的柔美，也为这一颜色赋予清雅文人气。",
+      "poetry": "诗词：李白《紫藤树》：“紫藤挂云木，花蔓宜阳春。”",
+      "recommendedColors": [
+        "traditional-hai-tao-lan",
+        "traditional-liu-lv",
+        "traditional-xiang-ya-bai"
+      ],
+      "tags": [
+        "中国传统色",
+        "紫色系",
+        "紫藤",
+        "园林",
+        "花青",
+        "柔紫",
+        "藤萝紫"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 39
+    },
+    {
+      "id": "traditional-jie-geng-zi",
+      "name": "桔梗紫",
+      "pinyin": "jie geng zi",
+      "hex": "#813C85",
+      "rgb": {
+        "r": 129,
+        "g": 60,
+        "b": 133
+      },
+      "hsl": {
+        "h": 297,
+        "s": 38,
+        "l": 38
+      },
+      "category": "purple",
+      "description": "明净深邃的蓝紫，像桔梗花在夏末山野里静静盛放。",
+      "origin": "桔梗为桔梗科草本植物，花冠多为蓝紫或紫色，根可入药。桔梗紫取其花瓣浓淡之间的蓝紫调，兼具草木清气与宗教装饰中的端严。",
+      "poetry": "原创赏析：山风掠过夏末，桔梗把一小片暮色别在胸前。",
+      "recommendedColors": [
+        "traditional-ding-xiang-dan-zi",
+        "traditional-ai-lv",
+        "traditional-xiang-ya-bai"
+      ],
+      "tags": [
+        "中国传统色",
+        "紫色系",
+        "桔梗",
+        "花卉",
+        "蓝紫",
+        "草木",
+        "桔梗紫"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 40
+    },
+    {
+      "id": "traditional-qing-lian",
+      "name": "青莲",
+      "pinyin": "qing lian",
+      "hex": "#8B2671",
+      "rgb": {
+        "r": 139,
+        "g": 38,
+        "b": 113
+      },
+      "hsl": {
+        "h": 315,
+        "s": 57,
+        "l": 35
+      },
+      "category": "purple",
+      "description": "紫中带红的沉静色泽，如莲瓣在暮色里收拢后的余彩。",
+      "origin": "青莲是中国传统紫色名，色相介于紫与红之间。唐代诗人李白自号“青莲居士”，使“青莲”不仅是颜色，也成为清逸高洁的文化意象。",
+      "poetry": "原创赏析：莲花合上最后一片瓣，水面留下一点紫红的余温。",
+      "recommendedColors": [
+        "traditional-hai-tang-hong",
+        "traditional-qing-bai",
+        "traditional-xue-bai"
+      ],
+      "tags": [
+        "中国传统色",
+        "紫色系",
+        "莲花",
+        "李白",
+        "紫红",
+        "文人",
+        "青莲"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 41
+    },
+    {
+      "id": "traditional-pu-tao-zi",
+      "name": "葡萄紫",
+      "pinyin": "pu tao zi",
+      "hex": "#4C1F24",
+      "rgb": {
+        "r": 76,
+        "g": 31,
+        "b": 36
+      },
+      "hsl": {
+        "h": 353,
+        "s": 42,
+        "l": 21
+      },
+      "category": "purple",
+      "description": "深暗温厚的红紫，像熟透的葡萄皮上凝着薄薄果霜。",
+      "origin": "葡萄紫取成熟葡萄果皮的红紫色。葡萄经西域传入后逐渐融入中国物产与诗词，紫葡萄的浓郁也让这一色名兼有丰盈、醇熟与宴饮之美。",
+      "poetry": "文学意象：王翰《凉州词》：“葡萄美酒夜光杯，欲饮琵琶马上催。”",
+      "recommendedColors": [
+        "traditional-ju-cheng",
+        "traditional-shi-lv",
+        "traditional-xiang-ya-bai"
+      ],
+      "tags": [
+        "中国传统色",
+        "紫色系",
+        "葡萄",
+        "果色",
+        "深紫",
+        "凉州词",
+        "葡萄紫"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 42
+    },
+    {
+      "id": "traditional-wei-zi",
+      "name": "魏紫",
+      "pinyin": "wei zi",
+      "hex": "#7E1671",
+      "rgb": {
+        "r": 126,
+        "g": 22,
+        "b": 113
+      },
+      "hsl": {
+        "h": 308,
+        "s": 70,
+        "l": 29
+      },
+      "category": "purple",
+      "description": "浓艳富丽的紫红，因洛阳牡丹名品魏紫而得名。",
+      "origin": "魏紫是传统牡丹名品，与姚黄并称，花呈紫红色。宋代洛阳牡丹极盛，魏紫逐渐成为紫牡丹乃至浓紫色的雅称，带有盛世花卉的华贵气象。",
+      "poetry": "原创赏析：牡丹一开，洛阳的春天便多了一层富丽的紫。",
+      "recommendedColors": [
+        "traditional-hai-tang-hong",
+        "traditional-qing-bai",
+        "traditional-xue-bai"
+      ],
+      "tags": [
+        "中国传统色",
+        "紫色系",
+        "牡丹",
+        "洛阳",
+        "紫红",
+        "花卉",
+        "魏紫"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 43
+    },
+    {
+      "id": "traditional-yue-bai",
+      "name": "月白",
+      "pinyin": "yue bai",
+      "hex": "#EEF7F2",
+      "rgb": {
+        "r": 238,
+        "g": 247,
+        "b": 242
+      },
+      "hsl": {
+        "h": 147,
+        "s": 36,
+        "l": 95
+      },
+      "category": "white",
+      "description": "像月华映在薄云上一样清冷的微青白，素净而不苍白。",
+      "origin": "月白是传统服饰与织物中常见的高级色名，古人以月色形容这种带极淡青蓝调的白色，宋代以来尤见流行。此数字版本呈现为极浅的冷调白。",
+      "poetry": "文学：苏轼《后赤壁赋》：“月白风清，如此良夜何！”",
+      "recommendedColors": [
+        "traditional-xiong-huang",
+        "traditional-wei-zi",
+        "traditional-hai-tao-lan"
+      ],
+      "tags": [
+        "中国传统色",
+        "白色系",
+        "月华",
+        "冷白",
+        "传统服饰",
+        "极浅青",
+        "月白"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 44
+    },
+    {
+      "id": "traditional-xue-bai",
+      "name": "雪白",
+      "pinyin": "xue bai",
+      "hex": "#FFFEF9",
+      "rgb": {
+        "r": 255,
+        "g": 254,
+        "b": 249
+      },
+      "hsl": {
+        "h": 50,
+        "s": 100,
+        "l": 99
+      },
+      "category": "white",
+      "description": "几乎不含杂色的暖亮白，像新雪映着冬阳，纯净而有微光。",
+      "origin": "雪白取积雪之色，是中国文学中历史悠久的白色比喻。雪的白并非冷硬纸白，而因天光而含一点温润，此数字版本保留了极淡的暖意。",
+      "poetry": "原创赏析：一夜大雪，天地把声音和颜色都还给了白。",
+      "recommendedColors": [
+        "traditional-xiong-huang",
+        "traditional-wei-zi",
+        "traditional-hai-tao-lan"
+      ],
+      "tags": [
+        "中国传统色",
+        "白色系",
+        "雪色",
+        "纯白",
+        "冬日",
+        "微暖",
+        "雪白"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 45
+    },
+    {
+      "id": "traditional-xiang-ya-bai",
+      "name": "象牙白",
+      "pinyin": "xiang ya bai",
+      "hex": "#FFFEF8",
+      "rgb": {
+        "r": 255,
+        "g": 254,
+        "b": 248
+      },
+      "hsl": {
+        "h": 51,
+        "s": 100,
+        "l": 99
+      },
+      "category": "white",
+      "description": "温润柔和的奶油白，像象牙雕件在掌心里泛出的细腻光泽。",
+      "origin": "象牙白因象牙的色泽得名，白中略带暖黄，比纯白更柔和。它常被用于形容瓷釉、纸张、丝绸与雕器的温润白度，带有精致典雅的气质。",
+      "poetry": "原创赏析：指尖抚过温润的白，仿佛触到一段被磨亮的时间。",
+      "recommendedColors": [
+        "traditional-xiong-huang",
+        "traditional-wei-zi",
+        "traditional-hai-tao-lan"
+      ],
+      "tags": [
+        "中国传统色",
+        "白色系",
+        "象牙",
+        "暖白",
+        "瓷器",
+        "温润",
+        "象牙白"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 46
+    },
+    {
+      "id": "traditional-yu-du-bai",
+      "name": "鱼肚白",
+      "pinyin": "yu du bai",
+      "hex": "#F7F4ED",
+      "rgb": {
+        "r": 247,
+        "g": 244,
+        "b": 237
+      },
+      "hsl": {
+        "h": 42,
+        "s": 38,
+        "l": 95
+      },
+      "category": "white",
+      "description": "黎明东方泛起的浅暖白，像鱼腹在晨光里微微发亮。",
+      "origin": "鱼肚白多用来形容黎明时分东方天空的浅白微光，也指鱼腹的淡白色。它不耀眼，却预告着黑夜将尽、天光初开，是富有时间感的白色。",
+      "poetry": "原创赏析：天边刚露出一线鱼肚白，早行的人便看见了方向。",
+      "recommendedColors": [
+        "traditional-xiong-huang",
+        "traditional-wei-zi",
+        "traditional-hai-tao-lan"
+      ],
+      "tags": [
+        "中国传统色",
+        "白色系",
+        "黎明",
+        "天色",
+        "暖白",
+        "微光",
+        "鱼肚白"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 47
+    },
+    {
+      "id": "traditional-ru-bai",
+      "name": "乳白",
+      "pinyin": "ru bai",
+      "hex": "#F9F4DC",
+      "rgb": {
+        "r": 249,
+        "g": 244,
+        "b": 220
+      },
+      "hsl": {
+        "h": 50,
+        "s": 71,
+        "l": 92
+      },
+      "category": "white",
+      "description": "带淡淡米黄调的柔和白，像温牛奶或新米磨出的浆。",
+      "origin": "乳白取乳汁的色泽，白中泛暖，质感浓厚柔和。在传统器物与织物描述中，乳白常与温润、洁净、丰盈相连，也比纯白更具人间烟火气。",
+      "poetry": "原创赏析：新米磨成浆，晨光落进碗里，白便有了温度。",
+      "recommendedColors": [
+        "traditional-xiong-huang",
+        "traditional-wei-zi",
+        "traditional-hai-tao-lan"
+      ],
+      "tags": [
+        "中国传统色",
+        "白色系",
+        "乳色",
+        "米白",
+        "温润",
+        "柔光",
+        "乳白"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 48
+    },
+    {
+      "id": "traditional-yin-bai",
+      "name": "银白",
+      "pinyin": "yin bai",
+      "hex": "#F1F0ED",
+      "rgb": {
+        "r": 241,
+        "g": 240,
+        "b": 237
+      },
+      "hsl": {
+        "h": 45,
+        "s": 13,
+        "l": 94
+      },
+      "category": "white",
+      "description": "带一点冷灰银光的白，像月光落在银器上，清亮而克制。",
+      "origin": "银白以白银的金属光泽为意象，白中微带冷灰。它既不如雪白明亮，也不似月白偏青，常用来形容银器、霜华与冷调丝织物的清润色泽。",
+      "poetry": "原创赏析：月色给银器镀上一层安静的光，冷白却不寒。",
+      "recommendedColors": [
+        "traditional-xiong-huang",
+        "traditional-wei-zi",
+        "traditional-hai-tao-lan"
+      ],
+      "tags": [
+        "中国传统色",
+        "白色系",
+        "银光",
+        "冷白",
+        "霜华",
+        "器物",
+        "银白"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 49
+    },
+    {
+      "id": "traditional-xuan-se",
+      "name": "玄色",
+      "pinyin": "xuan se",
+      "hex": "#622A1D",
+      "rgb": {
+        "r": 98,
+        "g": 42,
+        "b": 29
+      },
+      "hsl": {
+        "h": 11,
+        "s": 54,
+        "l": 25
+      },
+      "category": "gray",
+      "description": "深赤而近黑，是黑中透出红意的古雅暗色，沉静而有威仪。",
+      "origin": "《说文解字》释“玄”为“黑而有赤色者”。上古以玄为天色，玄衣、玄冠常见于礼制记载。此数字版本呈深红褐色，保留了“赤黑”的古义。",
+      "poetry": "文学：《老子》第一章：“玄之又玄，众妙之门。”",
+      "recommendedColors": [
+        "traditional-e-huang",
+        "traditional-qing-bai",
+        "traditional-zhu-sha"
+      ],
+      "tags": [
+        "中国传统色",
+        "灰黑色系",
+        "赤黑",
+        "礼制",
+        "玄衣",
+        "古义",
+        "玄色"
+      ],
+      "source": {
+        "id": "anc",
+        "title": "中国古代颜色表",
+        "edition": "longtian/ancient-chinese-color（2016）",
+        "url": "https://github.com/longtian/ancient-chinese-color",
+        "note": "以传统色名、释义与网页十六进制值整理的开放色表，部分名称与色值保留古义。"
+      },
+      "order": 50
+    },
+    {
+      "id": "traditional-ya-qing",
+      "name": "鸦青",
+      "pinyin": "ya qing",
+      "hex": "#424C50",
+      "rgb": {
+        "r": 66,
+        "g": 76,
+        "b": 80
+      },
+      "hsl": {
+        "h": 197,
+        "s": 10,
+        "l": 29
+      },
+      "category": "gray",
+      "description": "乌鸦羽毛般带青绿冷光的深灰，低调中藏着一丝蓝意。",
+      "origin": "鸦青取乌鸦羽毛的颜色，古人也用其形容黑中泛青紫光泽的深色织物。元代地方志中已有“鸦青”织物名称的记载，可见其源流之久。",
+      "poetry": "原创赏析：暮色落在鸦羽上，黑便悄悄泛出一层青。",
+      "recommendedColors": [
+        "traditional-e-huang",
+        "traditional-qing-bai",
+        "traditional-zhu-sha"
+      ],
+      "tags": [
+        "中国传统色",
+        "灰黑色系",
+        "鸦羽",
+        "深灰",
+        "青黑",
+        "织物",
+        "鸦青"
+      ],
+      "source": {
+        "id": "anc",
+        "title": "中国古代颜色表",
+        "edition": "longtian/ancient-chinese-color（2016）",
+        "url": "https://github.com/longtian/ancient-chinese-color",
+        "note": "以传统色名、释义与网页十六进制值整理的开放色表，部分名称与色值保留古义。"
+      },
+      "order": 51
+    },
+    {
+      "id": "traditional-mo-se",
+      "name": "墨色",
+      "pinyin": "mo se",
+      "hex": "#1D1B1C",
+      "rgb": {
+        "r": 29,
+        "g": 27,
+        "b": 28
+      },
+      "hsl": {
+        "h": 330,
+        "s": 4,
+        "l": 11
+      },
+      "category": "gray",
+      "description": "浓黑如新研之墨，却并非死黑，而含着一点温润的紫灰底调。",
+      "origin": "墨是中国书画的核心媒材，传统上以松烟、油烟等制墨。墨色因浓淡干湿而有焦、浓、重、淡、清的变化，故有“墨分五色”之说，黑中自有层次。",
+      "poetry": "诗词：苏轼《六月二十七日望湖楼醉书》（其一）：“黑云翻墨未遮山，白雨跳珠乱入船。”",
+      "recommendedColors": [
+        "traditional-e-huang",
+        "traditional-qing-bai",
+        "traditional-zhu-sha"
+      ],
+      "tags": [
+        "中国传统色",
+        "灰黑色系",
+        "墨",
+        "书画",
+        "松烟",
+        "墨分五色",
+        "墨色"
+      ],
+      "source": {
+        "id": "zgs",
+        "title": "中国色 zhongguose.com",
+        "edition": "数字色库·现代整理版（访问于 2026-12）",
+        "url": "https://zhongguose.com/",
+        "note": "现代数字配色参考；墨色等个别颜色采用其公开数字近似值。"
+      },
+      "order": 52
+    },
+    {
+      "id": "traditional-qing-hui",
+      "name": "青灰",
+      "pinyin": "qing hui",
+      "hex": "#2B333E",
+      "rgb": {
+        "r": 43,
+        "g": 51,
+        "b": 62
+      },
+      "hsl": {
+        "h": 215,
+        "s": 18,
+        "l": 21
+      },
+      "category": "gray",
+      "description": "冷峻深沉的蓝灰色，像雨后青砖，也像远山入夜时的轮廓。",
+      "origin": "青灰介于青与灰之间，既有石青的冷，又有烟灰的静。传统建筑中的青砖、瓦当与石构件经岁月风雨后，常呈现这种沉稳的蓝灰色。",
+      "poetry": "原创赏析：雨湿青瓦，巷子深处的墙把暮色收成一片青灰。",
+      "recommendedColors": [
+        "traditional-e-huang",
+        "traditional-qing-bai",
+        "traditional-zhu-sha"
+      ],
+      "tags": [
+        "中国传统色",
+        "灰黑色系",
+        "青砖",
+        "瓦当",
+        "蓝灰",
+        "建筑",
+        "青灰"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 53
+    },
+    {
+      "id": "traditional-lang-yan-hui",
+      "name": "狼烟灰",
+      "pinyin": "lang yan hui",
+      "hex": "#5D655F",
+      "rgb": {
+        "r": 93,
+        "g": 101,
+        "b": 95
+      },
+      "hsl": {
+        "h": 135,
+        "s": 4,
+        "l": 38
+      },
+      "category": "gray",
+      "description": "带绿意的尘灰色，像古塞烽烟升起时，天与地之间浑茫的烟霭。",
+      "origin": "狼烟是古代边塞烽火传递信号的烟，其意象苍茫、辽远。狼烟灰取烟尘与灰烬之色，带少量苔绿调，比普通灰更多一层边塞与时间的意味。",
+      "poetry": "原创赏析：烽烟散尽，塞外的天仍是草木与灰烬混合的颜色。",
+      "recommendedColors": [
+        "traditional-e-huang",
+        "traditional-qing-bai",
+        "traditional-zhu-sha"
+      ],
+      "tags": [
+        "中国传统色",
+        "灰黑色系",
+        "烽烟",
+        "边塞",
+        "灰绿",
+        "苍茫",
+        "狼烟灰"
+      ],
+      "source": {
+        "id": "ctc",
+        "title": "中国传统颜色 · 开源整理版",
+        "edition": "color-art 0.3.6 所引 Chinese-Traditional-Colors/colors.json",
+        "url": "https://docs.rs/crate/color-art/0.3.6/source/src/data/chinese_color.rs",
+        "note": "数字色值属于现代整理版本，适合屏幕与设计参考，并非古代颜料的唯一标准。"
+      },
+      "order": 54
+    },
+    {
+      "id": "traditional-yin-hui",
+      "name": "银灰",
+      "pinyin": "yin hui",
+      "hex": "#918072",
+      "rgb": {
+        "r": 145,
+        "g": 128,
+        "b": 114
+      },
+      "hsl": {
+        "h": 27,
+        "s": 12,
+        "l": 51
+      },
+      "category": "gray",
+      "description": "带暖棕底调的灰，像氧化后的银器，也像被秋风吹旧的岩石。",
+      "origin": "银灰是银的金属灰与岁月氧化色在视觉上的综合，既含冷银的克制，也带一点大地的褐调。此版本偏暖，接近古器物与山石表面的包浆色。",
+      "poetry": "原创赏析：银器收起锋芒，旧成一层温和的灰，像暮年的光。",
+      "recommendedColors": [
+        "traditional-e-huang",
+        "traditional-wei-zi",
+        "traditional-zhu-sha"
+      ],
+      "tags": [
+        "中国传统色",
+        "灰黑色系",
+        "银器",
+        "包浆",
+        "暖灰",
+        "旧物",
+        "银灰"
+      ],
+      "source": {
+        "id": "anc",
+        "title": "中国古代颜色表",
+        "edition": "longtian/ancient-chinese-color（2016）",
+        "url": "https://github.com/longtian/ancient-chinese-color",
+        "note": "以传统色名、释义与网页十六进制值整理的开放色表，部分名称与色值保留古义。"
+      },
+      "order": 55
+    }
+  ]
+}

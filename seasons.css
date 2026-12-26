@@ -1,0 +1,797 @@
+/* =========================================================
+   四时流转 · Four Seasons Dynamic Theme System
+   Atmospheric chrome changes with the season. Poster art,
+   swatches, HEX values and lab colours keep their real values.
+   ========================================================= */
+
+:root {
+  --brand-seal: #a94837;
+  --on-dark: #fffaf0;
+  --selection-ink: #fff9f1;
+}
+
+html[data-season="spring"] {
+  --paper: #f8efe8;
+  --paper-soft: #fdf8f3;
+  --paper-deep: #eddcd6;
+  --ink: #2b282b;
+  --ink-2: #5f555a;
+  --ink-3: #8b7d82;
+  --cinnabar: #ab4e64;
+  --cinnabar-rgb: 171, 78, 100;
+  --cinnabar-bright: #c9657c;
+  --gold: #f2c4bd;
+  --line: rgba(43, 40, 43, 0.13);
+  --line-strong: rgba(43, 40, 43, 0.23);
+  --header-glass: rgba(252, 246, 241, 0.88);
+  --mobile-bg: rgba(253, 248, 244, 0.975);
+  --glass-bg: rgba(253, 248, 243, 0.92);
+  --rail-bg: rgba(253, 248, 243, 0.84);
+  --hero-bg: radial-gradient(circle at 16% 12%, rgba(255, 253, 248, 0.95), transparent 32%), linear-gradient(135deg, #fcf4ee 0%, #f7ebe7 52%, #f0e9e2 100%);
+  --wash-one: radial-gradient(circle at 48% 48%, #f0a4b5, rgba(239, 164, 180, 0.36) 54%, transparent 72%);
+  --wash-two: radial-gradient(circle at 50% 50%, #93c19c, rgba(146, 188, 157, 0.4) 52%, transparent 72%);
+  --hero-halo: conic-gradient(from 215deg at 50% 50%, rgba(235, 139, 163, 0.55), rgba(249, 202, 202, 0.38), rgba(152, 195, 161, 0.48), rgba(245, 189, 148, 0.4), rgba(235, 139, 163, 0.55));
+  --collection-bg: radial-gradient(ellipse at 100% 15%, rgba(232, 146, 165, 0.115), transparent 36%), radial-gradient(ellipse at 0% 80%, rgba(123, 159, 117, 0.09), transparent 36%), var(--paper);
+  --notes-bg: radial-gradient(circle at 10% 30%, rgba(123, 155, 94, 0.08), transparent 31%), radial-gradient(circle at 91% 72%, rgba(223, 119, 138, 0.095), transparent 32%), var(--paper);
+  --ambient-a: rgba(235, 158, 177, 0.36);
+  --ambient-b: rgba(151, 190, 153, 0.28);
+  --ambient-c: rgba(244, 199, 162, 0.22);
+  --lab-base: #20272b;
+  --lab-bg: radial-gradient(ellipse at 12% 0%, rgba(228, 144, 167, 0.17), transparent 38%), radial-gradient(ellipse at 90% 90%, rgba(108, 174, 145, 0.14), transparent 40%), linear-gradient(145deg, #24272e 0%, #20282d 52%, #1b2428 100%);
+  --lab-text: #f6eee9;
+  --lab-accent: #f3c5be;
+  --lab-aura-a: #e7a0b2;
+  --lab-aura-b: #75b69e;
+  --portrait-bg: radial-gradient(ellipse at 82% 38%, rgba(220, 125, 151, 0.22), transparent 38%), radial-gradient(ellipse at 10% 82%, rgba(112, 161, 136, 0.14), transparent 36%), linear-gradient(180deg, #22262d 0%, #222832 16%, #202636 55%, #171d29 100%);
+  --portrait-mist-a: rgba(225, 137, 160, 0.36);
+  --portrait-mist-b: rgba(104, 162, 141, 0.23);
+  --portrait-halo-a: rgba(223, 145, 169, 0.43);
+  --portrait-halo-b: rgba(133, 172, 153, 0.2);
+  --portrait-accent: #f2c3bb;
+  --portrait-mount-bg: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.028) 0 1px, transparent 1px 7px), linear-gradient(145deg, #52405a 0%, #2b2c45 48%, #192132 100%);
+  --footer-bg: #22252c;
+  --dialog-bg: #fcf6f0;
+  --dialog-glass: rgba(253, 248, 243, 0.92);
+}
+
+html[data-season="summer"] {
+  --paper: #eff3e8;
+  --paper-soft: #f8fbf3;
+  --paper-deep: #dbe5d7;
+  --ink: #1b2d29;
+  --ink-2: #46615b;
+  --ink-3: #758982;
+  --cinnabar: #267668;
+  --cinnabar-rgb: 38, 118, 104;
+  --cinnabar-bright: #389684;
+  --gold: #f1d48d;
+  --line: rgba(27, 45, 41, 0.13);
+  --line-strong: rgba(27, 45, 41, 0.23);
+  --header-glass: rgba(244, 248, 238, 0.88);
+  --mobile-bg: rgba(248, 251, 243, 0.975);
+  --glass-bg: rgba(247, 251, 242, 0.92);
+  --rail-bg: rgba(245, 250, 242, 0.84);
+  --hero-bg: radial-gradient(circle at 18% 10%, rgba(255, 254, 241, 0.97), transparent 33%), linear-gradient(135deg, #f5f7e9 0%, #ebf3e7 52%, #e4efea 100%);
+  --wash-one: radial-gradient(circle at 48% 48%, #79c6a3, rgba(111, 193, 161, 0.35) 54%, transparent 72%);
+  --wash-two: radial-gradient(circle at 50% 50%, #f0c965, rgba(238, 200, 107, 0.4) 52%, transparent 72%);
+  --hero-halo: conic-gradient(from 215deg at 50% 50%, rgba(84, 176, 143, 0.52), rgba(173, 224, 197, 0.38), rgba(244, 197, 99, 0.5), rgba(111, 190, 184, 0.42), rgba(84, 176, 143, 0.52));
+  --collection-bg: radial-gradient(ellipse at 100% 15%, rgba(227, 175, 78, 0.1), transparent 36%), radial-gradient(ellipse at 0% 80%, rgba(48, 145, 130, 0.095), transparent 36%), var(--paper);
+  --notes-bg: radial-gradient(circle at 10% 30%, rgba(67, 153, 133, 0.09), transparent 31%), radial-gradient(circle at 91% 72%, rgba(232, 186, 91, 0.1), transparent 32%), var(--paper);
+  --ambient-a: rgba(88, 173, 148, 0.3);
+  --ambient-b: rgba(238, 190, 91, 0.24);
+  --ambient-c: rgba(129, 194, 192, 0.22);
+  --lab-base: #132a29;
+  --lab-bg: radial-gradient(ellipse at 12% 0%, rgba(226, 186, 94, 0.12), transparent 38%), radial-gradient(ellipse at 90% 90%, rgba(62, 167, 147, 0.16), transparent 40%), linear-gradient(145deg, #172f2d 0%, #142b2a 50%, #102423 100%);
+  --lab-text: #eef5e9;
+  --lab-accent: #f2d48e;
+  --lab-aura-a: #4bb9a0;
+  --lab-aura-b: #dfb95e;
+  --portrait-bg: radial-gradient(ellipse at 82% 38%, rgba(55, 166, 143, 0.25), transparent 38%), radial-gradient(ellipse at 10% 82%, rgba(217, 177, 91, 0.13), transparent 36%), linear-gradient(180deg, #172b2b 0%, #122a2b 16%, #0f2629 55%, #0b1d20 100%);
+  --portrait-mist-a: rgba(64, 172, 148, 0.38);
+  --portrait-mist-b: rgba(218, 177, 91, 0.2);
+  --portrait-halo-a: rgba(75, 180, 155, 0.42);
+  --portrait-halo-b: rgba(224, 186, 107, 0.22);
+  --portrait-accent: #f1d494;
+  --portrait-mount-bg: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.028) 0 1px, transparent 1px 7px), linear-gradient(145deg, #23515a 0%, #143744 48%, #0c2230 100%);
+  --footer-bg: #122624;
+  --dialog-bg: #f4f8ef;
+  --dialog-glass: rgba(246, 250, 242, 0.92);
+}
+
+html[data-season="autumn"] {
+  --paper: #f6ecd8;
+  --paper-soft: #fcf6e8;
+  --paper-deep: #e9d8b8;
+  --ink: #2e2821;
+  --ink-2: #625548;
+  --ink-3: #8a7c6b;
+  --cinnabar: #a6532e;
+  --cinnabar-rgb: 166, 83, 46;
+  --cinnabar-bright: #c36b3f;
+  --gold: #f1c77d;
+  --line: rgba(46, 40, 33, 0.13);
+  --line-strong: rgba(46, 40, 33, 0.23);
+  --header-glass: rgba(250, 242, 226, 0.88);
+  --mobile-bg: rgba(252, 246, 232, 0.975);
+  --glass-bg: rgba(252, 246, 233, 0.92);
+  --rail-bg: rgba(252, 245, 231, 0.85);
+  --hero-bg: radial-gradient(circle at 16% 12%, rgba(255, 252, 240, 0.96), transparent 33%), linear-gradient(135deg, #faf2df 0%, #f5e7ce 53%, #efdfc2 100%);
+  --wash-one: radial-gradient(circle at 48% 48%, #e6a84a, rgba(230, 168, 74, 0.36) 54%, transparent 72%);
+  --wash-two: radial-gradient(circle at 50% 50%, #b25f58, rgba(170, 94, 87, 0.34) 52%, transparent 72%);
+  --hero-halo: conic-gradient(from 215deg at 50% 50%, rgba(221, 157, 67, 0.58), rgba(247, 205, 124, 0.42), rgba(171, 96, 74, 0.46), rgba(117, 80, 82, 0.38), rgba(221, 157, 67, 0.58));
+  --collection-bg: radial-gradient(ellipse at 100% 15%, rgba(216, 154, 65, 0.125), transparent 36%), radial-gradient(ellipse at 0% 80%, rgba(166, 83, 46, 0.075), transparent 36%), var(--paper);
+  --notes-bg: radial-gradient(circle at 10% 30%, rgba(182, 112, 57, 0.085), transparent 31%), radial-gradient(circle at 91% 72%, rgba(212, 162, 73, 0.1), transparent 32%), var(--paper);
+  --ambient-a: rgba(224, 158, 78, 0.32);
+  --ambient-b: rgba(177, 102, 68, 0.24);
+  --ambient-c: rgba(125, 88, 85, 0.16);
+  --lab-base: #2a211c;
+  --lab-bg: radial-gradient(ellipse at 12% 0%, rgba(221, 157, 80, 0.15), transparent 38%), radial-gradient(ellipse at 90% 90%, rgba(157, 93, 108, 0.14), transparent 40%), linear-gradient(145deg, #30241d 0%, #2b211c 52%, #201a18 100%);
+  --lab-text: #f7eee0;
+  --lab-accent: #f1c783;
+  --lab-aura-a: #dc9b50;
+  --lab-aura-b: #9c5f6d;
+  --portrait-bg: radial-gradient(ellipse at 82% 38%, rgba(220, 149, 77, 0.21), transparent 38%), radial-gradient(ellipse at 10% 82%, rgba(155, 93, 115, 0.2), transparent 36%), linear-gradient(180deg, #272120 0%, #281f25 16%, #241c25 55%, #1a1620 100%);
+  --portrait-mist-a: rgba(224, 150, 77, 0.3);
+  --portrait-mist-b: rgba(157, 94, 117, 0.26);
+  --portrait-halo-a: rgba(230, 164, 91, 0.38);
+  --portrait-halo-b: rgba(154, 100, 116, 0.26);
+  --portrait-accent: #efc487;
+  --portrait-mount-bg: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.028) 0 1px, transparent 1px 7px), linear-gradient(145deg, #573c35 0%, #34252c 48%, #1e1721 100%);
+  --footer-bg: #241d1a;
+  --dialog-bg: #fcf5e7;
+  --dialog-glass: rgba(253, 246, 233, 0.92);
+}
+
+html[data-season="winter"] {
+  --paper: #eef1ee;
+  --paper-soft: #f8faf7;
+  --paper-deep: #dce4e3;
+  --ink: #1d2a32;
+  --ink-2: #4b5d68;
+  --ink-3: #7b8c94;
+  --cinnabar: #466a83;
+  --cinnabar-rgb: 70, 106, 131;
+  --cinnabar-bright: #638ca5;
+  --gold: #c5dde7;
+  --line: rgba(29, 42, 50, 0.13);
+  --line-strong: rgba(29, 42, 50, 0.23);
+  --header-glass: rgba(244, 247, 245, 0.88);
+  --mobile-bg: rgba(248, 250, 248, 0.975);
+  --glass-bg: rgba(247, 250, 248, 0.92);
+  --rail-bg: rgba(247, 250, 249, 0.85);
+  --hero-bg: radial-gradient(circle at 16% 12%, rgba(255, 255, 255, 0.98), transparent 33%), linear-gradient(135deg, #f5f7f3 0%, #ebf0ef 53%, #e4ecef 100%);
+  --wash-one: radial-gradient(circle at 48% 48%, #91bdd1, rgba(145, 188, 208, 0.35) 54%, transparent 72%);
+  --wash-two: radial-gradient(circle at 50% 50%, #b08da8, rgba(175, 143, 171, 0.3) 52%, transparent 72%);
+  --hero-halo: conic-gradient(from 215deg at 50% 50%, rgba(122, 171, 198, 0.52), rgba(213, 232, 239, 0.45), rgba(175, 142, 170, 0.38), rgba(145, 187, 201, 0.4), rgba(122, 171, 198, 0.52));
+  --collection-bg: radial-gradient(ellipse at 100% 15%, rgba(107, 152, 178, 0.1), transparent 36%), radial-gradient(ellipse at 0% 80%, rgba(160, 124, 143, 0.065), transparent 36%), var(--paper);
+  --notes-bg: radial-gradient(circle at 10% 30%, rgba(111, 148, 168, 0.085), transparent 31%), radial-gradient(circle at 91% 72%, rgba(163, 130, 153, 0.075), transparent 32%), var(--paper);
+  --ambient-a: rgba(130, 171, 194, 0.27);
+  --ambient-b: rgba(162, 132, 157, 0.21);
+  --ambient-c: rgba(207, 226, 234, 0.36);
+  --lab-base: #17242d;
+  --lab-bg: radial-gradient(ellipse at 12% 0%, rgba(108, 160, 187, 0.16), transparent 38%), radial-gradient(ellipse at 90% 90%, rgba(151, 124, 153, 0.15), transparent 40%), linear-gradient(145deg, #1c2d38 0%, #182833 52%, #121e28 100%);
+  --lab-text: #eef3f4;
+  --lab-accent: #c5dde8;
+  --lab-aura-a: #6faac4;
+  --lab-aura-b: #93829f;
+  --portrait-bg: radial-gradient(ellipse at 82% 38%, rgba(61, 107, 155, 0.19), transparent 37%), radial-gradient(ellipse at 10% 82%, rgba(184, 135, 102, 0.07), transparent 35%), linear-gradient(180deg, #1a292c 0%, #172832 15%, #132334 54%, #101d2c 100%);
+  --portrait-mist-a: rgba(91, 153, 192, 0.4);
+  --portrait-mist-b: rgba(164, 129, 156, 0.18);
+  --portrait-halo-a: rgba(94, 156, 194, 0.43);
+  --portrait-halo-b: rgba(113, 132, 158, 0.22);
+  --portrait-accent: #c7dfe9;
+  --portrait-mount-bg: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.026) 0 1px, transparent 1px 7px), linear-gradient(145deg, #2a4962 0%, #162c42 48%, #0d1b2a 100%);
+  --footer-bg: #14212b;
+  --dialog-bg: #f4f7f5;
+  --dialog-glass: rgba(247, 250, 248, 0.93);
+}
+
+/* Seasonal atmosphere and themed surfaces */
+
+.season-atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.92;
+  transition: opacity 0.45s ease;
+}
+
+.season-atmosphere canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+::selection {
+  background: var(--cinnabar);
+  color: var(--selection-ink);
+}
+
+.brand__seal,
+.brand--footer .brand__seal {
+  background: var(--brand-seal);
+  box-shadow: inset 0 0 0 2px rgba(255, 244, 226, 0.2), 0 7px 16px -8px rgba(120, 39, 26, 0.75);
+}
+
+.site-header.is-scrolled {
+  background: var(--header-glass);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.mobile-menu {
+  border-color: var(--line);
+  background: var(--mobile-bg);
+  color: var(--ink);
+}
+
+.hero {
+  background: var(--hero-bg);
+}
+
+.hero__wash--one {
+  background: var(--wash-one);
+}
+
+.hero__wash--two {
+  background: var(--wash-two);
+}
+
+.hero__halo {
+  background: var(--hero-halo);
+}
+
+.hero-note,
+.deck__action,
+.poster-window__open {
+  background: var(--glass-bg);
+  color: var(--ink);
+}
+
+/* Leave a calm margin for the season rail without crowding the headline. */
+.hero__art .deck {
+  transform: translateX(-38px) scale(0.95);
+}
+
+.collection {
+  background: var(--collection-bg);
+}
+
+.lab {
+  background: var(--lab-bg);
+  color: var(--lab-text);
+}
+
+.lab__aura--a {
+  background: var(--lab-aura-a);
+}
+
+.lab__aura--b {
+  background: var(--lab-aura-b);
+}
+
+.lab__head h2 em {
+  color: var(--lab-accent);
+}
+
+.section-head__kicker--light .section-index {
+  border-color: color-mix(in srgb, var(--gold) 55%, transparent);
+  color: var(--gold);
+}
+
+.control-label small,
+.control-label output,
+.ratio-meta span:first-child,
+.ratio-meta span:last-child,
+.lab-stage__hint span {
+  color: var(--lab-accent);
+}
+
+.lab-pick[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--lab-accent) 78%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lab-accent) 15%, transparent);
+}
+
+.lab-pick[aria-pressed="true"]::after {
+  color: var(--lab-accent);
+}
+
+.lab-pick__dots i,
+.ratio-range::-webkit-slider-thumb {
+  border-color: var(--lab-base);
+}
+
+.ratio-range::-moz-range-thumb {
+  border-color: var(--lab-base);
+}
+
+.lab-pick:focus-visible,
+.btn--paper:focus-visible,
+.btn--ghost:focus-visible,
+.ratio-range:focus-visible {
+  outline-color: var(--lab-accent);
+}
+
+.portrait {
+  z-index: 2;
+  background: var(--portrait-bg);
+}
+
+.portrait__mist--a {
+  background: var(--portrait-mist-a);
+}
+
+.portrait__mist--b {
+  background: var(--portrait-mist-b);
+}
+
+.portrait__halo {
+  background: radial-gradient(ellipse at 55% 44%, var(--portrait-halo-a), var(--portrait-halo-b) 39%, transparent 70%);
+}
+
+.section-head__kicker--night .section-index {
+  border-color: color-mix(in srgb, var(--portrait-accent) 52%, transparent);
+  color: var(--portrait-accent);
+}
+
+.portrait__edition,
+.portrait__copy h2 em,
+.portrait__aside-mark,
+.portrait__aside-sign,
+.portrait__caption b {
+  color: var(--portrait-accent);
+}
+
+.portrait__scroll {
+  background: var(--portrait-mount-bg);
+}
+
+.portrait__btn:focus-visible {
+  outline-color: var(--portrait-accent);
+}
+
+.notes {
+  background: var(--notes-bg);
+}
+
+.site-footer {
+  background: var(--footer-bg);
+}
+
+.dialog-shell {
+  background: var(--dialog-bg);
+}
+
+.dialog-info {
+  background: radial-gradient(circle at 100% 0%, rgba(var(--cinnabar-rgb), 0.055), transparent 35%), var(--dialog-bg);
+}
+
+.dialog-close,
+.dialog-visual__frame {
+  background: var(--dialog-glass);
+  color: var(--ink);
+}
+
+.dialog-close:hover,
+.dialog-arrow:hover {
+  background: var(--ink);
+  color: var(--on-dark);
+}
+
+.btn--ink {
+  color: var(--on-dark);
+}
+
+.btn--ink:hover {
+  background: color-mix(in srgb, var(--ink) 86%, white);
+}
+
+/* Drifting watercolour blooms behind the paper sections */
+
+.collection,
+.notes {
+  overflow: hidden;
+}
+
+.collection > .container,
+.notes > .container {
+  z-index: 2;
+}
+
+.collection::before,
+.collection::after,
+.notes::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.collection::before {
+  top: -19%;
+  right: -12%;
+  width: min(50vw, 760px);
+  background: radial-gradient(circle at 50% 50%, var(--ambient-a), transparent 70%);
+  filter: blur(18px);
+  animation: seasonBloomA 19s ease-in-out infinite alternate;
+}
+
+.collection::after {
+  bottom: 3%;
+  left: -15%;
+  width: min(46vw, 700px);
+  background: radial-gradient(circle at 50% 50%, var(--ambient-b), transparent 70%);
+  filter: blur(24px);
+  animation: seasonBloomB 23s ease-in-out infinite alternate;
+}
+
+.notes::before {
+  top: 9%;
+  left: 35%;
+  width: min(44vw, 640px);
+  background: radial-gradient(circle at 50% 50%, var(--ambient-c), transparent 70%);
+  filter: blur(24px);
+  animation: seasonBloomA 25s ease-in-out infinite alternate-reverse;
+}
+
+/* 四时流转 · floating season rail */
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.season-rail {
+  position: fixed;
+  top: 50%;
+  right: clamp(6px, 0.65vw, 10px);
+  z-index: 260;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  width: 70px;
+  padding: 12px 6px 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 25px;
+  background: var(--rail-bg);
+  color: var(--ink);
+  box-shadow: 0 24px 52px -24px rgba(21, 29, 27, 0.48), 0 7px 19px -12px rgba(21, 29, 27, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(18px) saturate(1.2);
+  transform: translateY(-50%);
+  transition: background-color 0.45s ease, border-color 0.45s ease, color 0.45s ease, box-shadow 0.45s ease;
+}
+
+.season-rail__head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  padding: 0 0 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-2);
+  line-height: 1;
+}
+
+.season-rail__head span {
+  font-family: var(--serif);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+}
+
+.season-rail__head small {
+  font-family: var(--sans);
+  font-size: 8.5px;
+  font-weight: 550;
+  letter-spacing: 0.08em;
+  opacity: 0.68;
+}
+
+.season-rail__options {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+}
+
+.season-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+  padding: 5px 0 4px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--sans);
+  cursor: pointer;
+  transition: background-color 0.28s ease, transform 0.28s var(--ease-out);
+}
+
+.season-option[data-season="spring"] {
+  --option-accent: #ac5066;
+  --option-soft: #f5d9df;
+  --option-ink: #8e3f52;
+}
+
+.season-option[data-season="summer"] {
+  --option-accent: #2b7c71;
+  --option-soft: #d6eae0;
+  --option-ink: #1d6259;
+}
+
+.season-option[data-season="autumn"] {
+  --option-accent: #aa5832;
+  --option-soft: #f2dfbf;
+  --option-ink: #874420;
+}
+
+.season-option[data-season="winter"] {
+  --option-accent: #4b7089;
+  --option-soft: #dbe7ed;
+  --option-ink: #36576e;
+}
+
+.season-option:hover {
+  background: var(--line);
+}
+
+.season-option__glyph {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  background: var(--option-soft);
+  color: var(--option-ink);
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.52), 0 4px 10px -7px rgba(24, 32, 28, 0.48);
+  transition: background-color 0.32s ease, color 0.32s ease, box-shadow 0.32s ease, transform 0.32s var(--ease-out);
+}
+
+.season-option__name {
+  color: var(--ink-2);
+  font-family: var(--serif);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.1em;
+  transition: color 0.3s ease;
+}
+
+.season-option:hover .season-option__glyph {
+  transform: translateY(-1px) scale(1.05);
+}
+
+.season-option[aria-pressed="true"] .season-option__glyph {
+  background: var(--option-accent);
+  color: #fffaf1;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22), 0 9px 18px -8px var(--option-accent);
+  transform: translateY(-1px);
+}
+
+.season-option[aria-pressed="true"] .season-option__name {
+  color: var(--option-accent);
+  font-weight: 700;
+}
+
+.season-option:focus-visible,
+.season-auto:focus-visible {
+  outline: 2px solid var(--cinnabar);
+  outline-offset: 1px;
+}
+
+.season-option__badge {
+  position: absolute;
+  top: 0;
+  right: 4px;
+  z-index: 2;
+  display: none;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--brand-seal);
+  color: #fff5e7;
+  font-family: var(--serif);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 0 0 2px var(--rail-bg);
+}
+
+.season-option[data-recommended="true"] .season-option__badge {
+  display: grid;
+}
+
+.season-auto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  min-height: 35px;
+  margin-top: 1px;
+  padding: 6px 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.07em;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s var(--ease-out);
+}
+
+.season-auto svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.season-auto:hover {
+  border-color: var(--ink-2);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.season-auto[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--on-dark);
+  box-shadow: 0 7px 14px -9px rgba(24, 32, 29, 0.7);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.56s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes seasonBloomA {
+  from { transform: translate3d(-3%, -2%, 0) scale(0.94) rotate(-4deg); }
+  to { transform: translate3d(4%, 4%, 0) scale(1.07) rotate(5deg); }
+}
+
+@keyframes seasonBloomB {
+  from { transform: translate3d(2%, 3%, 0) scale(1.05) rotate(4deg); }
+  to { transform: translate3d(-4%, -4%, 0) scale(0.95) rotate(-5deg); }
+}
+
+@media (max-width: 1180px) {
+  .season-rail {
+    right: 5px;
+    width: 64px;
+    padding-inline: 4px;
+  }
+
+  .season-option__badge {
+    right: 1px;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero__art .deck {
+    transform: none;
+  }
+
+  .season-rail {
+    top: auto;
+    right: 50%;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    flex-direction: row;
+    gap: 3px;
+    width: auto;
+    padding: 5px 7px;
+    border-radius: 999px;
+    transform: translateX(50%);
+  }
+
+  .season-rail__head {
+    display: none;
+  }
+
+  .season-rail__options {
+    flex-direction: row;
+    gap: 2px;
+    width: auto;
+  }
+
+  .season-option {
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    gap: 0;
+    border-radius: 50%;
+  }
+
+  .season-option__glyph {
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
+  }
+
+  .season-option__name {
+    display: none;
+  }
+
+  .season-option__badge {
+    top: 0;
+    right: 0;
+    width: 15px;
+    height: 15px;
+    font-size: 8px;
+  }
+
+  .season-auto {
+    flex-direction: column;
+    gap: 1px;
+    width: 44px;
+    height: 38px;
+    min-height: 38px;
+    margin: 0;
+    padding: 3px 0 2px;
+    border-radius: 999px;
+  }
+
+  .season-auto svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .season-auto span {
+    font-size: 8px;
+    letter-spacing: 0;
+  }
+
+  .toast {
+    bottom: 82px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collection::before,
+  .collection::after,
+  .notes::before,
+  .hero__wash,
+  .hero__halo,
+  .portrait__mist,
+  .portrait__halo,
+  .lab__aura {
+    animation: none !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
+
