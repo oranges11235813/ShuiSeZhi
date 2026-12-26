@@ -2,18 +2,6 @@
 
 一册可翻阅、可试色、可随四时流转的东方水色谱，也是可检索、可收藏的中国传统色彩档案馆。纯前端实现，无框架、无后端、无 API Key。
 
-## 本地预览
-
-零依赖本地服务器：
-
-```bash
-pnpm start
-# 或
-node server.mjs
-```
-
-打开 <http://127.0.0.1:4173>。也可以直接双击 `index.html`：档案馆在 `file://` 下会自动使用与 JSON 同步的静态镜像，HTTP/HTTPS 下读取规范 JSON 文件。
-
 ## 内容与功能
 
 ### 原有内容
@@ -87,24 +75,4 @@ pnpm sync:colors
 - 兼容实测：四季主题切换与季节记忆、主题变化后色块 RGB 不变、原十二色数据不变、六张海报与原有弹窗/试色功能正常、无控制台异常、无横向溢出。
 - 所有资源均为相对路径；`fetch("data/traditional-colors.json")` 也相对当前页面，因此兼容 GitHub Pages 的项目子路径。
 
-## 部署到 GitHub Pages
-
-在项目目录打开 PowerShell：
-
-```powershell
-git init
-git add .
-git commit -m "feat: add four seasons themes and traditional colour archive"
-git branch -M main
-git remote add origin https://github.com/<你的用户名>/<仓库名>.git
-git push -u origin main
-```
-
-然后在 GitHub 仓库进入 `Settings → Pages → Build and deployment`：
-
-- Source 选择 `Deploy from a branch`
-- Branch 选择 `main`，目录选择 `/(root)`
-- 保存并等待部署完成
-
-访问 `https://<你的用户名>.github.io/<仓库名>/`。不需要构建命令、环境变量或服务端；若仓库未使用 Jekyll，可保留空的 `.nojekyll` 文件。
 
