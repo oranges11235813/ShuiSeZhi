@@ -120,6 +120,120 @@
         { name: '夜青', rgb: [34, 54, 83] },
         { name: '褪绯', rgb: [192, 148, 151] }
       ]
+    },
+    {
+      id: 'qingshan',
+      order: '07',
+      frame: '第柒帧',
+      group: 'dusk',
+      groupName: '晚照',
+      names: ['晴山蓝', '朱砂'],
+      poster: 'assets/posters/07-qingshan-zhusha.webp',
+      width: 1080,
+      height: 1900,
+      alt: '晴山蓝与朱砂的水彩海报，淡蓝群山之上悬着一轮朱砂红日',
+      poem: '山色晴明，一轮朱砂正暖。',
+      desc: '晴山蓝铺开远岫，朱砂只作一轮暖日，照见雨后初晴的山色。',
+      story: '晴山蓝取自雨后远峰的清透，朱砂是日出时最亮的一笔。淡蓝的群山层层退远，留一轮朱砂悬在天际，像把清晨的凉意与暖意同时收进纸里。',
+      tones: [
+        { name: '晴山蓝', rgb: [143, 178, 201] },
+        { name: '朱砂', rgb: [255, 70, 31] }
+      ]
+    },
+    {
+      id: 'tengluo',
+      order: '08',
+      frame: '第捌帧',
+      group: 'flower',
+      groupName: '花信',
+      names: ['藤萝紫', '缃色'],
+      poster: 'assets/posters/08-tengluo-xiangse.webp',
+      width: 1080,
+      height: 1900,
+      alt: '藤萝紫与缃色的水彩海报，紫色藤花从上方垂落，右下方悬着一轮缃黄满月',
+      poem: '藤花垂落，月色染成缃黄。',
+      desc: '藤萝紫从上方垂成花瀑，一轮缃色满月在下方的留白里慢慢亮起。',
+      story: '藤萝紫是暮春藤架下层层叠叠的影，缃色是初升满月温柔而不刺目的光。紫花自上而下垂落，金月自右下升起，两色隔着一段纸白相望。',
+      tones: [
+        { name: '藤萝紫', rgb: [128, 118, 163] },
+        { name: '缃色', rgb: [240, 194, 57] }
+      ]
+    },
+    {
+      id: 'songhua',
+      order: '09',
+      frame: '第玖帧',
+      group: 'flower',
+      groupName: '花信',
+      names: ['松花色', '胭脂红'],
+      poster: 'assets/posters/09-songhua-yanzhi.webp',
+      width: 1080,
+      height: 1900,
+      alt: '松花色与胭脂红的水彩海报，嫩绿春野之上斜出一枝胭脂红花',
+      poem: '松间新绿，被一树胭脂唤醒。',
+      desc: '松花色铺成春野，胭脂红沿斜枝点染，一绿一红都是初春的消息。',
+      story: '松花色是松针初生时最嫩的一层绿，胭脂红是春花将开未开时最亮的一点红。斜枝从右上探入，红花与嫩叶相间，像把整个春天折成一枝。',
+      tones: [
+        { name: '松花色', rgb: [188, 230, 114] },
+        { name: '胭脂红', rgb: [240, 63, 36] }
+      ]
+    },
+    {
+      id: 'zhuqing',
+      order: '10',
+      frame: '第拾帧',
+      group: 'dusk',
+      groupName: '晚照',
+      names: ['竹青', '杏黄'],
+      poster: 'assets/posters/10-zhuqing-xinghuang.webp',
+      width: 1080,
+      height: 1900,
+      alt: '竹青与杏黄的水彩海报，青绿竹林之间透出一轮杏黄落日',
+      poem: '竹影摇风，杏黄漫过晚晴。',
+      desc: '竹青拔节成林，杏黄落日穿过竹影，把傍晚照得温暖而清朗。',
+      story: '竹青是修竹经风不褪的沉静，杏黄是落日仍有余温的明亮。竹竿错落而上，竹叶在风里舒展，夕阳从竹影之间漏下，一半清凉，一半暖意。',
+      tones: [
+        { name: '竹青', rgb: [120, 146, 98] },
+        { name: '杏黄', rgb: [242, 142, 22] }
+      ]
+    },
+    {
+      id: 'yuebai',
+      order: '11',
+      frame: '第拾壹帧',
+      group: 'night',
+      groupName: '夜话',
+      names: ['月白', '青莲'],
+      poster: 'assets/posters/11-yuebai-qinglian.webp',
+      width: 1080,
+      height: 1900,
+      alt: '月白与青莲的水彩海报，淡青月色与水面之上挺出几枝青莲',
+      poem: '月色如洗，青莲在水上初醒。',
+      desc: '月白铺成一池清凉的水与月色，青莲从水面挺出，开成仲夏夜最静的一笔。',
+      story: '月白不是纯白，而是月色浸过水汽后的微青与清透；青莲是莲瓣在夜气里最深的一抹紫。大片月白留给水与天，几枝青莲亭亭而立，让安静有了层次。',
+      tones: [
+        { name: '月白', rgb: [238, 247, 242] },
+        { name: '青莲', rgb: [139, 38, 113] }
+      ]
+    },
+    {
+      id: 'qinghui',
+      order: '12',
+      frame: '第拾贰帧',
+      group: 'night',
+      groupName: '夜话',
+      names: ['青灰', '鹅黄'],
+      poster: 'assets/posters/12-qinghui-ehuang.webp',
+      width: 1080,
+      height: 1900,
+      alt: '青灰与鹅黄的水彩海报，深蓝灰夜雨里悬着一盏鹅黄纸灯',
+      poem: '夜雨落尽，一盏鹅黄照见归人。',
+      desc: '青灰铺开一整夜的雨雾，鹅黄只留一盏灯，在深色里暖得格外分明。',
+      story: '青灰是夜雨里屋檐、远树与天光混在一起的颜色，鹅黄是灯纸被烛火映透时最暖的一点光。整幅夜色几乎都退到后面，只让那一盏灯替晚归的人留着方向。',
+      tones: [
+        { name: '青灰', rgb: [43, 51, 62] },
+        { name: '鹅黄', rgb: [255, 241, 67] }
+      ]
     }
   ];
 
@@ -230,7 +344,7 @@
     });
   }
 
-  /* ---------- Render twelve-colour ribbon ---------- */
+  /* ---------- Render twenty-four-colour ribbon ---------- */
 
   const strip = $('#chromaticStrip');
   if (strip) {
@@ -254,7 +368,7 @@
       const names = palette.names.join('');
       return `<article class="palette-card reveal" data-id="${palette.id}" data-group="${palette.group}" style="--tone-a:${hexFirst};--tone-b:${hexSecond}">
         <button class="poster-window" type="button" data-open="${palette.id}" aria-label="细赏${palette.frame}：${names}">
-          <img class="poster-window__img" src="${palette.poster}" width="${palette.width}" height="${palette.height}" alt="${palette.alt}">
+          <img class="poster-window__img" src="${palette.poster}" width="${palette.width}" height="${palette.height}" alt="${palette.alt}" loading="lazy" decoding="async">
           <span class="poster-window__veil" aria-hidden="true"></span>
           <span class="poster-window__open">${icon.open}<span>细赏此帧</span></span>
         </button>
@@ -297,7 +411,7 @@
   const filterButtons = Array.from(document.querySelectorAll('.filter'));
   const countEl = $('#collectionCount');
   const cards = Array.from(document.querySelectorAll('.palette-card'));
-  const countWords = { 2: '两', 6: '六' };
+  const countWords = { 2: '两', 4: '四', 6: '六', 12: '十二' };
   let activeFilter = 'all';
 
   function cardMatches(card, filter) {
@@ -397,6 +511,10 @@
       copied = legacyCopy(text);
     }
     showToast(copied ? successMessage : '复制未成功，请手动选择色值');
+    if (copied) {
+      /* Shared with easter-egg.js: five successful copies in a row open 文房暗格. */
+      window.dispatchEvent(new CustomEvent('shuise:copied', { detail: { text: String(text) } }));
+    }
     return copied;
   }
 
@@ -855,9 +973,58 @@
   let activeIndex = PALETTES.findIndex((palette) => palette.id === 'xiangcheng');
   let refreshTimer = null;
 
+  /* ---------- Idle poster prewarming ----------
+     Only the poster on screen is decoded eagerly. While a frame is open in the
+     dialog, the next (and, if there is time left, the previous) poster is warmed
+     during idle time so switching frames feels instant without touching the
+     first paint. */
+  const warmedPosters = new Set();
+  const requestIdle = typeof window.requestIdleCallback === 'function'
+    ? window.requestIdleCallback.bind(window)
+    : function (callback) {
+        return window.setTimeout(function () {
+          callback({ didTimeout: false, timeRemaining: function () { return 50; } });
+        }, 180);
+      };
+  const cancelIdle = typeof window.cancelIdleCallback === 'function'
+    ? window.cancelIdleCallback.bind(window)
+    : function (handle) { window.clearTimeout(handle); };
+  let warmHandle = 0;
+
+  function warmPoster(palette) {
+    if (!palette || warmedPosters.has(palette.poster)) return;
+    warmedPosters.add(palette.poster);
+    const image = new Image();
+    image.decoding = 'async';
+    image.src = palette.poster;
+    if (typeof image.decode === 'function') image.decode().catch(function () {});
+  }
+
+  function cancelIdleWarm() {
+    if (warmHandle) {
+      cancelIdle(warmHandle);
+      warmHandle = 0;
+    }
+  }
+
+  function scheduleNeighbourWarm(index) {
+    cancelIdleWarm();
+    if (!dialog || !dialog.open) return;
+    const next = PALETTES[(index + 1) % PALETTES.length];
+    const previous = PALETTES[(index - 1 + PALETTES.length) % PALETTES.length];
+    warmHandle = requestIdle(function (deadline) {
+      warmHandle = 0;
+      if (!dialog.open) return;
+      warmPoster(next);
+      const remaining = deadline && typeof deadline.timeRemaining === 'function' ? deadline.timeRemaining() : 50;
+      if (remaining > 6 && previous.poster !== next.poster) warmPoster(previous);
+    }, { timeout: 900 });
+  }
+
   function renderDialog(index) {
     const palette = PALETTES[(index + PALETTES.length) % PALETTES.length];
     activeIndex = PALETTES.indexOf(palette);
+    warmedPosters.add(palette.poster);
     const [first, second] = palette.tones;
     const hexFirst = rgbToHex(first.rgb);
     const hexSecond = rgbToHex(second.rgb);
@@ -877,7 +1044,7 @@
     dialogTones.innerHTML = palette.tones.map((tone, toneIndex) => {
       const hex = rgbToHex(tone.rgb);
       return `<button class="dialog-tone" type="button" data-copy-hex="${hex}" data-copy-label="${tone.name}" style="--tone:${hex};--tone-ink:${contrastText(tone.rgb)}" aria-label="复制${tone.name}色值 ${hex}" title="点击复制 ${hex}">
-        <span class="dialog-tone__top"><span>色${toneIndex === 0 ? '一' : '二'}</span><span class="dialog-tone__copy">${icon.copy}复制</span></span>
+        <span class="dialog-tone__top"><span>${toneIndex === 0 ? '底' : '睛'}</span><span class="dialog-tone__copy">${icon.copy}复制</span></span>
         <span class="dialog-tone__name">${tone.name}</span>
         <span class="dialog-tone__hex">${hex}</span>
         <span class="dialog-tone__rgb">RGB ${tone.rgb.join(', ')}</span>
@@ -908,14 +1075,17 @@
     if (!dialog.open) {
       dialog.showModal();
       document.body.classList.add('dialog-open');
+      scheduleNeighbourWarm(activeIndex);
     } else {
       pulseDialog();
+      scheduleNeighbourWarm(activeIndex);
     }
   }
 
   function stepDialog(direction) {
     renderDialog(activeIndex + direction);
     pulseDialog();
+    scheduleNeighbourWarm(activeIndex);
   }
 
   if (dialog) {
@@ -926,6 +1096,7 @@
     });
 
     dialog.addEventListener('close', () => {
+      cancelIdleWarm();
       document.body.classList.remove('dialog-open');
       dialog.classList.remove('is-refreshing');
       if (toast && toast.parentElement !== document.body) document.body.appendChild(toast);
@@ -1141,13 +1312,29 @@
     if (openTrigger) openPalette(openTrigger.dataset.open);
   });
 
-  /* Shared front-end helpers for sibling modules (e.g. traditional colour archive). */
+  /* Shared front-end helpers for sibling modules (colour archive, easter egg). */
+  const PUBLIC_PALETTES = Object.freeze(PALETTES.map(function (palette) {
+    return Object.freeze({
+      id: palette.id,
+      order: palette.order,
+      frame: palette.frame,
+      group: palette.group,
+      groupName: palette.groupName,
+      names: Object.freeze(palette.names.slice()),
+      poem: palette.poem,
+      tones: Object.freeze(palette.tones.map(function (tone) {
+        return Object.freeze({ name: tone.name, rgb: Object.freeze(tone.rgb.slice()) });
+      }))
+    });
+  }));
+
   window.ShuiSe = Object.freeze(Object.assign({}, window.ShuiSe || {}, {
     showToast: showToast,
     copyText: copyText,
     contrastText: contrastText,
     rgbToHex: rgbToHex,
-    getSeason: function () { return seasonState.current; }
+    getSeason: function () { return seasonState.current; },
+    palettes: PUBLIC_PALETTES
   }));
 })();
 

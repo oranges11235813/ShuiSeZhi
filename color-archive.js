@@ -9,7 +9,6 @@
 
   const FAVORITES_KEY = 'shuise-archive-favorites-v1';
   const DATA_URL = 'data/traditional-colors.json';
-  const FALLBACK = window.SHUI_SE_TRADITIONAL_COLORS || null;
   const shared = window.ShuiSe || {};
 
   const $ = function (selector, scope) { return (scope || document).querySelector(selector); };
@@ -47,21 +46,36 @@
   }
 
   async function readDatabase() {
-    if (window.location.protocol === 'file:' && FALLBACK) return FALLBACK;
-    try {
-      const response = await fetch(DATA_URL, { cache: 'no-store' });
-      if (!response.ok) throw new Error('HTTP ' + response.status);
-      return await response.json();
-    } catch (error) {
-      if (FALLBACK) return FALLBACK;
-      throw error;
-    }
+    /* No cache: 'no-store' here — browsers and the GitHub Pages CDN may cache this JSON. */
+    const response = await fetch(DATA_URL);
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    return response.json();
   }
 
   const grid = $('#archiveGrid');
   if (!grid) return;
+  const archiveSection = $('#archive');
 
-  readDatabase().then(function (data) {
+  let archivePromise = null;
+  let archiveInitialized = false;
+
+  /* The archive JSON (55 colours with long-form detail copy) is fetched only once
+     the archive section approaches the viewport, or when the visitor explicitly
+     asks for it through “/” or a link to #archive. */
+  function ensureLoaded() {
+    if (!archivePromise) {
+      grid.setAttribute('aria-busy', 'true');
+      archivePromise = readDatabase().then(function (data) {
+        initArchive(data);
+      }).catch(function () {
+        grid.setAttribute('aria-busy', 'false');
+        grid.innerHTML = '<p class="noscript">传统色数据库暂时无法载入，请稍后刷新重试。</p>';
+      });
+    }
+    return archivePromise;
+  }
+
+  function initArchive(data) {
     const colors = Array.isArray(data.colors) ? data.colors : [];
     const categories = Array.isArray(data.categories) ? data.categories : [];
     if (!colors.length) throw new Error('传统色数据库为空');
@@ -468,15 +482,62 @@
 
     renderCategories();
     renderArchive();
+    archiveInitialized = true;
+    grid.setAttribute('aria-busy', 'false');
 
     /* A tiny read-only API for QA and future sibling modules. */
     window.ShuseArchive = Object.freeze({
       total: colors.length,
+      isLoaded: function () { return archiveInitialized; },
+      ensureLoaded: ensureLoaded,
       getState: function () { return Object.assign({}, state, { favorites: Array.from(favorites) }); },
       open: function (id) { openDetail(id, null); }
     });
-  }).catch(function () {
-    grid.innerHTML = '<p class="noscript">传统色数据库暂时无法载入，请通过本地服务或 GitHub Pages 访问。</p>';
+  }
+
+  /* A loader stub is available before the JSON arrives, so “/” and deep links
+     can wake the archive without waiting for the intersection observer. */
+  window.ShuseArchive = Object.freeze({
+    total: 0,
+    isLoaded: function () { return archiveInitialized; },
+    ensureLoaded: ensureLoaded,
+    getState: function () { return null; },
+    open: function () { return ensureLoaded(); }
+  });
+
+  if ('IntersectionObserver' in window && archiveSection) {
+    const archiveObserver = new IntersectionObserver(function (entries, observer) {
+      if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+      observer.disconnect();
+      ensureLoaded();
+    }, { rootMargin: '720px 0px 0px 0px' });
+    archiveObserver.observe(archiveSection);
+  } else {
+    ensureLoaded();
+  }
+
+  /* Keyboard: “/” jumps to the archive search — load the data first if needed. */
+  document.addEventListener('keydown', function (event) {
+    if (archiveInitialized) return;
+    if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey || event.defaultPrevented) return;
+    const target = event.target;
+    const tag = target && target.tagName ? target.tagName.toLowerCase() : '';
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || (target && target.isContentEditable)) return;
+    if (document.querySelector('dialog[open]')) return;
+    event.preventDefault();
+    ensureLoaded().then(function () {
+      const input = $('#archiveSearch');
+      if (input && !document.querySelector('dialog[open]')) {
+        input.focus();
+        input.select();
+      }
+    });
+  });
+
+  /* Clicking any in-page link to #archive is an explicit request: fetch now. */
+  document.addEventListener('click', function (event) {
+    const link = event.target && event.target.closest ? event.target.closest('a[href="#archive"]') : null;
+    if (link) ensureLoaded();
   });
 })();
 

@@ -912,7 +912,7 @@ a {
 
 .chromatic-strip {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-columns: repeat(24, minmax(0, 1fr));
   height: 90px;
 }
 
@@ -922,9 +922,9 @@ a {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 3px;
   height: 100%;
-  padding: 12px 6px 10px;
+  padding: 10px 2px 8px;
   border: 0;
   border-radius: 0;
   background: var(--swatch);
@@ -949,9 +949,9 @@ a {
 .strip-tone::after {
   content: "↗";
   position: absolute;
-  top: 8px;
-  right: 9px;
-  font-size: 11px;
+  top: 6px;
+  right: 6px;
+  font-size: 10px;
   line-height: 1;
   opacity: 0;
   transform: translate(-4px, 4px);
@@ -970,21 +970,21 @@ a {
 }
 
 .strip-tone__name {
-  padding-left: 0.14em;
+  padding-left: 0.05em;
   font-family: var(--serif);
-  font-size: clamp(18px, 1.65vw, 23px);
+  font-size: clamp(13px, 1.05vw, 18px);
   font-weight: 650;
   line-height: 1.25;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.05em;
   white-space: nowrap;
 }
 
 .strip-tone__hex {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: clamp(8px, 0.58vw, 10px);
   font-weight: 600;
   line-height: 1.3;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.02em;
   opacity: 0.78;
   white-space: nowrap;
 }
@@ -3434,6 +3434,26 @@ a {
   .hero__stamp {
     right: 0;
   }
+
+  .chromatic-strip {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    height: 126px;
+  }
+
+  .strip-tone {
+    padding: 10px 4px 8px;
+  }
+
+  .strip-tone__name {
+    font-size: 18px;
+    letter-spacing: 0.1em;
+  }
+
+  .strip-tone__hex {
+    font-size: 9px;
+    letter-spacing: 0.05em;
+  }
 }
 
 @media (max-width: 960px) {
@@ -4458,3 +4478,774 @@ a {
   }
 }
 
+
+/* ---------- Easter egg · 文房暗格 ---------- */
+
+.attic-entry[hidden] {
+  display: none;
+}
+
+.attic-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 13px 5px 6px;
+  border: 1px solid rgba(245, 238, 223, 0.2);
+  border-radius: 999px;
+  background: rgba(245, 238, 223, 0.045);
+  color: rgba(245, 238, 223, 0.78);
+  font-family: var(--serif);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  transition: color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease, transform 0.35s var(--ease-out);
+}
+
+.attic-entry__seal {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+  background: #b4513d;
+  color: #fff1e0;
+  font-family: var(--serif);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  box-shadow: inset 0 0 0 1px rgba(255, 240, 220, 0.24);
+}
+
+.attic-entry:hover {
+  border-color: rgba(233, 190, 122, 0.55);
+  background: rgba(233, 190, 122, 0.1);
+  color: #f9f2e2;
+  transform: translateY(-1px);
+}
+
+.attic-entry:focus-visible {
+  outline: 2px solid #e9be7a;
+  outline-offset: 3px;
+}
+
+/* Seal tap feedback */
+
+.brand__seal.is-tapped {
+  animation: sealTap 0.36s var(--ease-out);
+}
+
+@keyframes sealTap {
+  0% { transform: scale(1) rotate(0deg); }
+  32% { transform: scale(0.86) rotate(-5deg); }
+  64% { transform: scale(1.07) rotate(2deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* Drawer dialog */
+
+.attic-dialog {
+  position: fixed;
+  inset: 0;
+  width: fit-content;
+  max-width: none;
+  height: fit-content;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #2a251d;
+  overflow: visible;
+}
+
+.attic-dialog::backdrop {
+  background: rgba(16, 14, 11, 0.74);
+  -webkit-backdrop-filter: blur(10px) saturate(0.82);
+  backdrop-filter: blur(10px) saturate(0.82);
+  animation: backdropIn 0.36s ease both;
+}
+
+/* Animate the paper rather than the <dialog> so the fixed toast keeps the viewport as its containing block. */
+.attic-dialog[open] .attic-card {
+  animation: dialogIn 0.5s var(--ease-out) both;
+}
+
+.attic-card {
+  --attic-paper: #f2e7d1;
+  --attic-paper-hi: #fbf5e6;
+  --attic-ink: #2a251d;
+  --attic-ink-soft: #655b4a;
+  --attic-ink-faint: #8b806c;
+  --attic-cinnabar: #a33f2c;
+  --attic-line: rgba(74, 58, 38, 0.2);
+  position: relative;
+  isolation: isolate;
+  width: min(820px, calc(100vw - 36px));
+  max-height: calc(100dvh - 36px);
+  padding: clamp(26px, 3.6vw, 44px) clamp(22px, 4vw, 52px) clamp(18px, 2.4vw, 28px);
+  border: 1px solid rgba(96, 74, 46, 0.34);
+  border-radius: 9px;
+  background:
+    radial-gradient(52% 46% at 12% 6%, var(--attic-wash-a, rgba(88, 110, 92, 0.16)), transparent 72%),
+    radial-gradient(48% 46% at 90% 94%, var(--attic-wash-b, rgba(160, 92, 60, 0.14)), transparent 74%),
+    repeating-linear-gradient(0deg, rgba(104, 82, 52, 0.032) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(104, 82, 52, 0.022) 0 1px, transparent 1px 5px),
+    linear-gradient(158deg, var(--attic-paper-hi) 0%, var(--attic-paper) 46%, #e9ddc3 100%);
+  box-shadow:
+    0 46px 96px -30px rgba(0, 0, 0, 0.74),
+    inset 0 0 0 1px rgba(255, 252, 240, 0.42),
+    0 0 0 6px rgba(244, 234, 214, 0.08);
+  color: var(--attic-ink);
+  font-family: var(--sans);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(86, 66, 40, 0.36) transparent;
+}
+
+.attic-card__fold {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.attic-card__fold--v {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 30px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, rgba(86, 66, 40, 0.06) 40%, rgba(255, 252, 240, 0.36) 50%, rgba(86, 66, 40, 0.05) 60%, transparent);
+  opacity: 0.85;
+}
+
+.attic-card__fold--h {
+  left: 0;
+  right: 0;
+  top: 44%;
+  height: 24px;
+  background: linear-gradient(180deg, transparent, rgba(86, 66, 40, 0.055) 42%, rgba(255, 252, 240, 0.32) 50%, rgba(86, 66, 40, 0.045) 58%, transparent);
+  opacity: 0.7;
+}
+
+.attic-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--attic-line);
+  border-radius: 50%;
+  background: rgba(251, 246, 233, 0.86);
+  color: var(--attic-ink);
+  cursor: pointer;
+  box-shadow: 0 8px 16px -12px rgba(50, 36, 18, 0.5);
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.35s var(--ease-out);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.attic-close svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.attic-close:hover {
+  background: var(--attic-ink);
+  color: #fbf5e6;
+  transform: rotate(90deg);
+}
+
+.attic-close:focus-visible {
+  outline: 2px solid var(--attic-cinnabar);
+  outline-offset: 3px;
+}
+
+.attic-head {
+  position: relative;
+  z-index: 2;
+  padding: 0 34px;
+  text-align: center;
+}
+
+.attic-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  color: var(--attic-cinnabar);
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.26em;
+}
+
+.attic-kicker span:last-child {
+  color: var(--attic-ink-faint);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+}
+
+.attic-kicker i {
+  flex: none;
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+#atticTitle {
+  margin: 0;
+  color: var(--attic-ink);
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 3.4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: 0.12em;
+}
+
+#atticTitle em {
+  display: inline-block;
+  margin-left: 0.32em;
+  color: var(--attic-cinnabar);
+  font-style: normal;
+}
+
+.attic-sub {
+  max-width: 46ch;
+  margin: 12px auto 0;
+  color: var(--attic-ink-soft);
+  font-family: var(--serif);
+  font-size: 12.5px;
+  line-height: 1.85;
+  letter-spacing: 0.04em;
+}
+
+/* Ticket */
+
+.attic-ticket {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 54px minmax(0, 0.6fr) minmax(0, 1.4fr);
+  gap: clamp(16px, 2.4vw, 28px);
+  align-items: stretch;
+  margin-top: clamp(20px, 2.8vw, 28px);
+  padding: clamp(20px, 2.4vw, 26px) clamp(16px, 2.4vw, 26px);
+  border: 1px solid var(--attic-line);
+  border-radius: 4px;
+  background: linear-gradient(180deg, rgba(255, 253, 245, 0.68), rgba(255, 252, 242, 0.32));
+  box-shadow: 0 16px 32px -24px rgba(58, 42, 20, 0.55), inset 0 0 0 1px rgba(255, 255, 250, 0.4);
+}
+
+.attic-ticket::before,
+.attic-ticket::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--attic-line) 12%, var(--attic-line) 88%, transparent);
+  pointer-events: none;
+}
+
+.attic-ticket::before { top: 6px; }
+.attic-ticket::after { bottom: 6px; }
+
+.attic-ticket.is-drawn {
+  animation: atticTicketIn 0.56s var(--ease-out) both;
+}
+
+@keyframes atticTicketIn {
+  from { opacity: 0; transform: translateY(10px) rotate(-0.5deg) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+}
+
+.attic-ticket__stamp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 9px 0;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #ae4530, #963523);
+  color: #fdf0de;
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  box-shadow: inset 0 0 0 2px rgba(255, 240, 222, 0.26), inset 0 0 0 4px rgba(122, 36, 22, 0.32), 0 8px 14px -10px rgba(90, 30, 18, 0.7);
+  transform: rotate(-1.4deg);
+}
+
+.attic-ticket__stamp span {
+  display: block;
+}
+
+.attic-ticket__term {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  padding-right: clamp(14px, 2vw, 24px);
+  border-right: 1px dashed var(--attic-line);
+  text-align: center;
+}
+
+.attic-ticket__no {
+  margin: 0;
+  color: var(--attic-ink-faint);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+.attic-ticket__name {
+  margin: 0;
+  color: var(--attic-ink);
+  font-family: var(--serif);
+  font-size: clamp(2.3rem, 4.4vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: 0.08em;
+  text-indent: 0.08em;
+}
+
+.attic-ticket__pinyin {
+  margin: 0;
+  color: var(--attic-cinnabar);
+  font-family: var(--latin);
+  font-size: 11px;
+  font-style: italic;
+  line-height: 1.5;
+  letter-spacing: 0.2em;
+}
+
+.attic-ticket__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.attic-ticket__note {
+  margin: 0;
+  color: var(--attic-ink);
+  font-family: var(--serif);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.85;
+  letter-spacing: 0.03em;
+}
+
+.attic-ticket__verse {
+  margin: 0;
+  color: var(--attic-ink-soft);
+  font-size: 11px;
+  line-height: 1.7;
+  letter-spacing: 0.05em;
+}
+
+.attic-swatches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.attic-swatch {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid var(--attic-line);
+  border-radius: 4px;
+  background: rgba(255, 252, 244, 0.72);
+  color: var(--attic-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.32s var(--ease-out), box-shadow 0.32s ease, border-color 0.25s ease;
+}
+
+.attic-swatch:hover {
+  border-color: rgba(74, 58, 38, 0.4);
+  box-shadow: 0 12px 20px -14px rgba(52, 36, 20, 0.5);
+  transform: translateY(-2px);
+}
+
+.attic-swatch:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.attic-swatch:focus-visible {
+  outline: 2px solid var(--attic-cinnabar);
+  outline-offset: 2px;
+}
+
+.attic-swatch__fill {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  min-height: 54px;
+  padding: 7px 8px;
+  background: var(--c);
+  color: var(--c-ink);
+}
+
+.attic-swatch__role {
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  opacity: 0.84;
+}
+
+.attic-swatch__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  padding: 7px 9px 8px;
+}
+
+.attic-swatch__meta strong {
+  font-family: var(--serif);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.attic-swatch__meta code {
+  color: var(--attic-ink-soft);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+
+.attic-css {
+  margin: 2px 0 0;
+  padding: 12px 14px;
+  border-radius: 3px;
+  background: #262219;
+  color: #e9dfc8;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.75;
+  letter-spacing: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-x: auto;
+  box-shadow: inset 0 0 0 1px rgba(255, 246, 224, 0.06);
+}
+
+.attic-css:focus-visible {
+  outline: 2px solid var(--attic-cinnabar);
+  outline-offset: 2px;
+}
+
+/* Actions */
+
+.attic-actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: clamp(16px, 2.2vw, 22px);
+}
+
+.attic-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 19px;
+  border: 1px solid rgba(74, 58, 38, 0.3);
+  border-radius: 999px;
+  background: rgba(255, 252, 244, 0.62);
+  color: var(--attic-ink);
+  font-family: var(--serif);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease, transform 0.32s var(--ease-out), box-shadow 0.3s ease;
+}
+
+.attic-btn svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.attic-btn:hover {
+  border-color: rgba(74, 58, 38, 0.52);
+  background: rgba(255, 252, 244, 0.95);
+  box-shadow: 0 10px 18px -14px rgba(50, 36, 20, 0.55);
+  transform: translateY(-1px);
+}
+
+.attic-btn:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.attic-btn:focus-visible {
+  outline: 2px solid var(--attic-cinnabar);
+  outline-offset: 3px;
+}
+
+.attic-btn--ink {
+  border-color: #2c261c;
+  background: #2c261c;
+  color: #f8f0dd;
+  box-shadow: 0 12px 20px -14px rgba(20, 14, 6, 0.8);
+}
+
+.attic-btn--ink:hover {
+  border-color: #3c3325;
+  background: #3c3325;
+  color: #fff7e4;
+}
+
+.attic-btn--ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--attic-ink-soft);
+}
+
+.attic-btn--ghost:hover {
+  border-color: rgba(74, 58, 38, 0.24);
+  background: rgba(255, 252, 244, 0.5);
+  color: var(--attic-ink);
+}
+
+.attic-foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: clamp(14px, 2vw, 18px) 0 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(74, 58, 38, 0.14);
+  color: var(--attic-ink-faint);
+  font-size: 10.5px;
+  line-height: 1.7;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.attic-foot span {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border: 1px solid rgba(163, 63, 44, 0.55);
+  border-radius: 2px;
+  color: var(--attic-cinnabar);
+  font-family: var(--serif);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  transform: rotate(-3deg);
+}
+
+@media (max-width: 720px) {
+  .attic-card {
+    width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+    padding: 24px 16px 16px;
+    border-radius: 6px;
+  }
+
+  .attic-card__fold--v {
+    opacity: 0.45;
+  }
+
+  .attic-card__fold--h {
+    display: none;
+  }
+
+  .attic-close {
+    top: 10px;
+    right: 10px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .attic-head {
+    padding: 0 30px;
+  }
+
+  .attic-kicker {
+    gap: 7px;
+    margin-bottom: 9px;
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+  }
+
+  .attic-kicker span:last-child {
+    letter-spacing: 0.14em;
+  }
+
+  .attic-kicker i {
+    width: 12px;
+  }
+
+  #atticTitle {
+    font-size: clamp(1.5rem, 6.6vw, 1.9rem);
+    letter-spacing: 0.08em;
+  }
+
+  .attic-sub {
+    margin-top: 8px;
+    font-size: 11.5px;
+    line-height: 1.8;
+  }
+
+  .attic-ticket {
+    grid-template-columns: 42px minmax(0, 1fr);
+    grid-template-areas:
+      "stamp term"
+      "body body";
+    gap: 14px;
+    margin-top: 18px;
+    padding: 16px 14px;
+  }
+
+  .attic-ticket__stamp {
+    grid-area: stamp;
+    padding: 7px 0;
+    font-size: 14px;
+  }
+
+  .attic-ticket__term {
+    grid-area: term;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 3px;
+    padding-right: 0;
+    border-right: 0;
+    text-align: left;
+  }
+
+  .attic-ticket__name {
+    font-size: clamp(1.95rem, 9vw, 2.3rem);
+    text-indent: 0;
+  }
+
+  .attic-ticket__body {
+    grid-area: body;
+    gap: 8px;
+  }
+
+  .attic-ticket__note {
+    font-size: 12.5px;
+    line-height: 1.8;
+  }
+
+  .attic-swatch__fill {
+    min-height: 46px;
+  }
+
+  .attic-css {
+    padding: 10px 12px;
+    font-size: 11px;
+    line-height: 1.7;
+  }
+
+  .attic-actions {
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .attic-btn {
+    flex: 1 1 140px;
+    min-height: 42px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+
+  .attic-btn--ghost {
+    flex-basis: 100%;
+  }
+
+  .attic-foot {
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 10px;
+    font-size: 9.5px;
+    letter-spacing: 0.05em;
+  }
+
+  .site-footer__top .attic-entry {
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 420px) {
+  .attic-card {
+    padding: 20px 12px 12px;
+  }
+
+  .attic-ticket {
+    gap: 12px 10px;
+    padding: 14px 10px;
+  }
+
+  .attic-swatch__meta {
+    flex-wrap: wrap;
+    gap: 2px 6px;
+    padding: 6px 7px 7px;
+  }
+
+  .attic-swatch__meta strong {
+    font-size: 12px;
+  }
+
+  .attic-swatch__meta code {
+    font-size: 9.5px;
+  }
+
+  .attic-kicker span:last-child,
+  .attic-kicker i {
+    display: none;
+  }
+}
